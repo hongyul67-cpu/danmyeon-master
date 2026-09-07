@@ -74,15 +74,6 @@
   .rvex{font-size:0.9rem;line-height:1.6;opacity:0.9;margin-top:8px;}
   .nextrow{display:flex;justify-content:flex-end;margin-top:16px;gap:10px;flex-wrap:wrap;}
   .hidden{display:none !important;}
-  /* 수업 슬라이드가 열려 있는 동안에는 떠 있는 공용 단추를 숨긴다.
-     이것들이 z-index 가 훨씬 높아 슬라이드의 「← 이전 / 다음 →」 네 귀퉁이를 덮고 있어서,
-     그 자리를 누르면 뒤로가기·기록 초기화·수업모드·소리 토글이 대신 눌렸다. */
-  body.ls-open #bb-btn,
-  body.ls-open .tr-btn,
-  body.ls-open .cm-launch,
-  body.ls-open #fxSnd,
-  body.ls-open #rk-badge{display:none !important;}
-
   /* 제도 선 */
   .ln{fill:none;stroke:var(--line-color);}
   .ln-outline{stroke-width:2.4;stroke-linejoin:round;}
@@ -109,88 +100,11 @@
   .chip.yes{border-color:var(--correct);color:#c9f5d2;}
   #fx-hud{margin-bottom:12px;}
 
-  /* ===== 수업 모드(칠판·프로젝터용) ===== */
-  .lesson{position:fixed;inset:0;z-index:60;background:var(--bg-deep);display:flex;flex-direction:column;padding:2vh 3vw 1vh;}
-  .lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
-  .lesson-step{font-size:clamp(.8rem,1.4vw,1rem);color:var(--text-dim);font-weight:700;}
-  .lesson-tools{display:flex;gap:8px;flex-wrap:wrap;}
-  .lbtn{appearance:none;border:1px solid rgba(234,244,255,.3);background:transparent;color:var(--text);
-        border-radius:10px;padding:8px 14px;font-size:clamp(.8rem,1.3vw,1rem);font-weight:700;cursor:pointer;font-family:inherit;}
-  .lbtn:hover{border-color:var(--accent);}
-  .lbtn.acc{background:var(--accent);color:#1a1306;border-color:var(--accent);}
-  .lesson-bar{height:6px;background:rgba(234,244,255,.12);border-radius:6px;margin:8px 0 0;overflow:hidden;}
-  .lesson-bar i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .25s;}
-  .lesson-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1vh;overflow:auto;padding:.6vh 0;}
-  .lesson-title{font-size:clamp(1.4rem,3.6vw,2.7rem);font-weight:900;color:var(--accent);text-align:center;line-height:1.25;}
-  .lesson-figs{display:flex;gap:3vw;flex-wrap:wrap;justify-content:center;align-items:flex-end;}
-  .lesson-fig{text-align:center;}
-  .lesson-fig svg{width:min(34vh,80vw);max-width:380px;height:auto;background:rgba(234,244,255,.03);border-radius:12px;}
-  .lesson-fig .cap{font-size:clamp(.85rem,1.5vw,1.15rem);color:var(--text-dim);margin-top:6px;font-weight:700;}
-  .lesson-points{list-style:none;padding:0;margin:0;max-width:min(1000px,92vw);}
-  .lesson-points li{font-size:clamp(1rem,2.1vw,1.55rem);line-height:1.65;margin:.5em 0;padding-left:1.4em;position:relative;}
-  .lesson-points li::before{content:"•";position:absolute;left:.3em;color:var(--accent);font-weight:900;}
-  .lesson-points li b{color:var(--accent);}
-  .lesson-ask{background:rgba(255,180,84,.12);border:1px solid var(--accent);border-radius:14px;
-              padding:14px 20px;font-size:clamp(.95rem,1.9vw,1.35rem);font-weight:700;max-width:min(950px,92vw);text-align:center;}
-  .lesson-ask small{display:block;font-size:.72em;color:var(--text-dim);font-weight:700;margin-bottom:4px;}
-  .lesson-open{font-size:clamp(1.15rem,2.5vw,1.9rem);font-weight:900;color:var(--accent);
-              text-align:center;margin-bottom:10px;line-height:1.25;}
-  .lesson-open span{display:block;font-size:.46em;letter-spacing:.2em;color:var(--text-dim);
-              font-weight:700;margin-bottom:5px;}
-  .lesson-ask.tail{margin-top:16px;}
-  .lesson-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:min(1000px,92vw);}
-  .lesson-chips .chip{font-size:clamp(.85rem,1.6vw,1.2rem);padding:8px 16px;}
-  /* 즉석 퀴즈 */
-  .lq{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:min(900px,92vw);width:100%;}
-  @media (max-width:640px){.lq{grid-template-columns:1fr;}}
-  .lq div{background:var(--panel-light);border:2px solid rgba(234,244,255,.18);border-radius:12px;
-          padding:14px 16px;font-size:clamp(.95rem,1.9vw,1.35rem);font-weight:700;text-align:center;}
-  .lq div.on{background:rgba(95,216,111,.2);border-color:var(--correct);}
-  .lq div.on::after{content:" ✔";color:var(--correct);}
-  .lesson-ex{font-size:clamp(.9rem,1.7vw,1.2rem);color:var(--text-dim);max-width:min(950px,92vw);text-align:center;line-height:1.6;}
-  .lesson-hint{font-size:clamp(.72rem,1.15vw,.9rem);color:var(--text-dim);text-align:center;padding-bottom:4px;}
-  /* 하단 큰 조작 바 (휴대폰에서도 크게 누를 수 있게) */
-  .lesson-nav{display:flex;gap:10px;align-items:stretch;padding-top:8px;}
-  .lesson-nav button{flex:1;min-height:56px;border-radius:12px;border:1px solid rgba(234,244,255,.3);
-    background:var(--panel-light);color:var(--text);font-family:inherit;font-weight:800;
-    font-size:clamp(.95rem,1.7vw,1.15rem);cursor:pointer;}
-  .lesson-nav button.main{flex:1.3;background:var(--accent);color:#1a1306;border-color:var(--accent);}
-  .lesson-nav button.rev{background:rgba(255,180,84,.16);border-color:var(--accent);color:var(--accent);}
-  /* 표지·소제목·빈칸 */
-  .lesson-cover{text-align:center;}
-  .lesson-note{color:var(--text-dim);font-size:clamp(.9rem,1.6vw,1.2rem);margin-top:10px;}
-  .lesson-sub{font-size:clamp(1rem,2vw,1.45rem);font-weight:800;color:var(--accent);text-align:center;
-    border-left:5px solid var(--accent);padding-left:12px;align-self:flex-start;max-width:min(1000px,92vw);}
-  .lesson-hintbar{background:rgba(95,216,111,.12);border:1px solid var(--correct);color:#c9f5d2;border-radius:12px;
-    padding:10px 16px;font-size:clamp(.85rem,1.5vw,1.1rem);font-weight:700;text-align:center;max-width:min(1000px,92vw);}
-  .blk{display:inline-block;min-width:64px;text-align:center;background:var(--accent);color:#1a1306;
-    border-radius:8px;padding:1px 12px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(255,180,84,.35);}
-  .blk.on{background:transparent;color:var(--accent);box-shadow:none;cursor:default;min-width:0;padding:0 2px;}
-  /* 그림만 있는 슬라이드는 크게 */
-  .lesson-figs.solo .lesson-fig svg{width:min(52vh,86vw);max-width:560px;}
-  @media (max-width:640px){ .lesson-figs.solo .lesson-fig svg{width:100%;max-width:330px;} }
-  .lesson-nav button:disabled{opacity:.35;}
-  .lesson-nav button:active{transform:translateY(1px);}
-  /* 모바일: 툴바 줄이고 그림·글자 축소해 한 화면에 */
-  @media (max-width:640px){
-    .lesson{padding:8px 12px 10px;}
-    .lesson-top .lbtn{min-height:44px;padding:8px 12px;}
-    /* 비교 그림 2장은 나란히(세로로 쌓이면 화면을 넘음) */
-    .lesson-figs{gap:8px;flex-wrap:nowrap;width:100%;}
-    .lesson-figs .lesson-fig{flex:1;min-width:0;}
-    .lesson-fig svg{width:100%;max-width:280px;}
-    .lesson-fig .cap{font-size:.74rem;line-height:1.35;}
-    .lesson-points li{font-size:1rem;margin:.35em 0;}
-    .lesson-body{gap:10px;}
-    .lesson-ask{padding:10px 14px;}
-    .lesson-chips .chip{font-size:.86rem;padding:6px 12px;}
-  }
 </style>
 </head>
 <body>
 <!-- 결과 수집(교사가 ?rc= 링크로 자기 구글시트 연결) -->
 <script src="https://hongyul67-cpu.github.io/links/collector.js?v=20260815" data-tool="단면도 규칙 마스터"></script>
-<script src="https://hongyul67-cpu.github.io/links/class-mode.js"></script>
 <!-- 연출 -->
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
 <!-- 계급·랭크포인트(제도 시리즈 공용 — 도면읽기·투상도·단면도 RP가 합산됨) -->
@@ -231,10 +145,10 @@
 
     <div class="panel">
       <div class="mode-grid">
-        <div class="mode-card" onclick="openLesson()" style="border-color:var(--accent)">
+        <div class="mode-card" onclick="openBoard()" style="border-color:var(--accent)">
           <div class="num">선생님용</div>
-          <div class="title">🖥️ 수업 슬라이드 (개념 설명)</div>
-          <div class="desc">큰 글씨 슬라이드 <span id="ls-count">?</span>장 · 발문 · 즉석 퀴즈 · ←/→ 키(리모컨)로 넘김</div>
+          <div class="title">📽️ 수업 슬라이드 열기</div>
+          <div class="desc">큰 글씨 슬라이드 <span id="ls-count">?</span>장 · 요점 → 발문 → 퀴즈 → 정답 · 화면에 바로 판서</div>
         </div>
         <div class="mode-card" onclick="openLearn()">
           <div class="num">배우기</div>
@@ -261,25 +175,6 @@
         <button class="btn" onclick="openMode('exam')">🏁 종합 점검 (20문제 · 시험)</button>
       </div>
     </div>
-  </div>
-
-  <!-- ================= 수업 모드 ================= -->
-  <div id="screen-lesson" class="lesson hidden">
-    <div class="lesson-top">
-      <div class="lesson-step" id="ls-step"></div>
-      <div class="lesson-tools">
-        <button class="lbtn" onclick="lsFull()">⛶ 전체화면</button>
-        <button class="lbtn" onclick="closeLesson()">✕ 닫기</button>
-      </div>
-    </div>
-    <div class="lesson-bar"><i id="ls-bar"></i></div>
-    <div class="lesson-body" id="ls-body"></div>
-    <div class="lesson-nav">
-      <button id="ls-prev" onclick="lsPrev()">← 이전</button>
-      <button class="rev" id="ls-reveal" onclick="lsReveal()">발문 보기</button>
-      <button class="main" id="ls-next" onclick="lsNext()">다음 →</button>
-    </div>
-    <div class="lesson-hint" id="ls-hint">화면을 좌우로 밀거나 아래 버튼으로 넘겨요 · 키보드 ← → · Q 공개 · F 전체화면 · Esc 닫기</div>
   </div>
 
   <!-- ================= 배우기 ================= -->
@@ -574,7 +469,7 @@ function renderLearn(){
   }).join('');
 }
 
-/* ============ 수업 모드(칠판·프로젝터용 슬라이드) ============ */
+/* ============ 수업 슬라이드에 쓰는 그림 ============ */
 function figCompare(){ // 겉모양(숨은선 복잡) vs 단면도
   return svgWrap(
     `<text class="lbl" x="36" y="14" text-anchor="middle">겉모양만</text>
@@ -592,254 +487,35 @@ function figCompare(){ // 겉모양(숨은선 복잡) vs 단면도
      <path class="ln ln-outline" d="M78 62 h52 v18 h-52 z"/>
      <line class="ln ln-center" x1="72" y1="52" x2="136" y2="52"/>`, '0 0 140 92');
 }
-const LESSON = [
-  { t:'단면도, 왜 그릴까?', figs:[[figCompare(),'']],
-    pts:['속이 빈 부품을 겉에서만 그리면 <b>숨은선(파선)</b>이 잔뜩 겹쳐 알아보기 어려워요.',
-         '물체를 <b>잘라낸 것처럼</b> 그리면 속 모양이 <b>굵은 실선</b>으로 뚜렷해져요.',
-         '이렇게 그린 그림이 바로 <b>단면도</b>예요.'],
-    ask:'왼쪽 그림에서 파선이 몇 개 보이나요? 어느 쪽이 더 알아보기 쉬울까요?' },
-  { t:'① 온단면도 (전단면도)', figs:[[figFull(true),'전체가 단면']],
-    pts:['물체를 기본 중심선에서 <b>완전히 반으로</b> 잘라요.',
-         '<b>전체</b>가 단면이 되므로 속 모양을 가장 확실히 보여줘요.',
-         '가장 기본이 되는 단면도예요.'],
-    ask:'이 부품을 자르지 않고 그리면 어떤 선이 많아질까요?' },
-  { t:'② 한쪽단면도 (반단면도)', figs:[[figHalf(true),'절반 겉모양 + 절반 단면']],
-    pts:['<b>대칭</b>인 물체에서 <b>1/4</b>만 잘라내요.',
-         '한쪽은 <b>겉모양</b>, 한쪽은 <b>단면</b> → 한 그림에서 둘 다 보여요.',
-         '대칭이 아니면 쓸 수 없어요!'],
-    ask:'왜 대칭인 물체에만 쓸 수 있을까요?' },
-  { t:'③ 부분단면도', figs:[[figPartial(true),'파단선으로 일부만']],
-    pts:['필요한 <b>일부분만</b> 잘라내 속을 보여줘요.',
-         '자른 경계는 <b>파단선</b>(불규칙한 가는 선)으로 나타내요.',
-         '나머지는 그대로 <b>겉모양</b>으로 둬요.'],
-    ask:'구멍 하나만 확인하고 싶을 때 온단면도와 부분단면도 중 어느 게 좋을까요?' },
-  { t:'④ 회전도시단면도', figs:[[figRevolved(true),'90° 돌려 겹쳐 그림']],
-    pts:['<b>리브·암(바퀴살)·축</b> 같은 것의 단면 모양을 보여줄 때 써요.',
-         '단면을 <b>90° 회전</b>시켜 그 자리에 <b>겹쳐</b> 그려요.',
-         '가는 실선으로 그리는 것이 특징이에요.'],
-    ask:'자동차 휠의 살(암) 단면은 어떻게 생겼을까요?' },
-  { t:'⑤ 계단단면도', figs:[[figOffset(true),'절단선이 꺾임 (A-A)']],
-    pts:['구멍들이 <b>한 직선에 있지 않을 때</b> 써요.',
-         '절단선을 <b>계단처럼 꺾어</b> 여러 곳을 한 번에 자르는 거예요.',
-         '어디를 어떻게 잘랐는지 <b>절단선</b>으로 꼭 표시해요.'],
-    ask:'구멍이 서로 어긋나 있는데 한 번에 보여주려면 어떻게 자르면 될까요?' },
-  { t:'⑥ 조합에 의한 단면도', figs:[[figCombined(),'절단면 2개를 한 평면으로']],
-    pts:['절단면을 <b>두 개 이상</b> 두고, 그것을 한 평면으로 펴서 그린 단면도예요.',
-         '구멍이 <b>각도로 벌어져</b> 있을 때 한 그림에 함께 보여줄 수 있어요.',
-         '어디를 어느 방향에서 봤는지 <b>절단선·화살표·문자(A-A)</b>를 반드시 붙여요.'],
-    ask:'계단단면도와 무엇이 다를까요? (힌트: 꺾이는 방향)' },
-  { t:'해칭 ① 45°와 인접 부품', figs:[[figHatchPair('good'),'인접 부품: 방향 반대 ⭕'],[figHatchPair('same'),'같은 방향·간격 ❌']],
-    pts:['자른 면에는 <b>45° 가는 실선</b>을 일정한 간격으로!',
-         '간격은 <b>2~3mm</b>가 적당해요. 단면이 크면 그에 맞춰 넓혀도 됩니다.',
-         '<b>인접한 다른 부품</b>은 방향을 반대로(또는 간격을 다르게).',
-         '빗금 대신 연필로 연하게 칠하는 <b>스머징</b>으로 나타내기도 해요.'],
-    ask:'오른쪽 그림처럼 그리면 무엇이 헷갈릴까요?' },
-  { t:'해칭 ② 같은 부품 · 글자 자리', figs:[[figHatchSamePart(),'같은 부품 = 같은 해칭'],[figHatchBreak(),'글자 자리는 끊기']],
-    pts:['<b>같은 부품</b>은 떨어져 보여도 해칭을 <b>똑같이</b> 그려요.',
-         '해칭 자리에 <b>글자·치수</b>가 오면 그 부분만 <b>끊어</b>줘요.'],
-    ask:'두 조각이 같은 부품인지 다른 부품인지 어떻게 알 수 있을까요?' },
-  { t:'해칭 ③ 아주 얇은 판', figs:[[figThinPlate(),'굵은 실선으로 표시']],
-    pts:['개스킷·박판처럼 <b>너무 얇으면</b> 해칭을 그릴 수 없어요.',
-         '이럴 땐 <b>굵은 실선</b>으로 칠해 단면을 나타내요.'],
-    ask:'종이 한 장 두께를 45° 빗금으로 그릴 수 있을까요?' },
-  { t:'절단선과 화살표', figs:[[figCutLine('good'),'1점 쇄선(끝만 굵게) + 화살표 + A ⭕'],[figCutLine('thin'),'가는 실선 ❌']],
-    pts:['어디를 잘랐는지 <b>절단선(가는 1점 쇄선 · 끝만 굵게)</b>으로 표시해요.',
-         '문자를 붙여 <b>A-A 단면도</b>라고 불러요.',
-         '<small style="color:var(--text-dim)">※ 실제 도면에서는 끝부분과 꺾이는 곳만 굵게 그리기도 해요.</small>'],
-    ask:'절단선이 없으면 보는 사람이 무엇을 알 수 없을까요?' },
-  { t:'화살표 = 보는 방향', figs:[[figArrowView(),'화살표 쪽에서 본 모습']],
-    pts:['절단선 양 끝 <b>화살표</b>는 <b>어느 쪽에서 보는지</b>를 뜻해요.',
-         '방향이 반대면 <b>좌우가 뒤집힌</b> 단면이 나와요.'],
-    ask:'화살표 방향을 반대로 하면 그림이 어떻게 달라질까요?' },
-  { t:'길이 방향으로 자르지 않는 부품', figs:[[figNoSecShaft(),'축을 자르면 ❌']], chips:true,
-    pts:['잘라도 <b>속이 꽉 차</b> 의미가 없거나, 자르면 <b>오해</b>를 주는 부품은 단면하지 않아요.',
-         '시험에 자주 나오니 꼭 외워두세요!'],
-    ask:'축을 길이 방향으로 자르면 어떤 그림이 될까요? 그게 도움이 될까요?' },
-  { t:'리브·바퀴살도 해칭하지 않아요', figs:[[figRibNoHatch(),'리브는 그대로']],
-    pts:['<b>리브</b>(보강대)나 <b>바퀴살</b>은 세로로 잘라도 <b>해칭하지 않아요</b>.',
-         '해칭하면 두꺼운 덩어리처럼 <b>오해</b>를 주기 때문이에요.'],
-    ask:'리브에 해칭을 하면 어떤 오해가 생길까요?' },
-  { t:'도형의 생략 — 다 그리지 않아도 돼요', figs:[[figOmitSym(),'생략 3가지']],
-    pts:['<b>대칭</b>이면 중심선 한쪽만 그리고 <b>대칭 기호</b>(중심선 양 끝 짧은 두 줄)를 붙여요.',
-         '상하좌우가 모두 대칭이면 <b>1/4</b>만 그리기도 해요.',
-         '같은 모양이 <b>반복</b>되면 양 끝만 그리고 나머지는 <b>굵은 +자</b>나 중심선 교차점으로 표시해요.',
-         '길이가 아주 긴 물체는 <b>중간을 파단선으로 잘라</b> 줄여 그려요 (치수는 실제 값으로).'],
-    ask:'중간을 잘라 그렸는데 치수는 왜 실제 길이를 적어야 할까요?' },
-  { q:'다음 중 <b>대칭</b>인 물체에서 겉모양과 속을 한 번에 보여주는 단면도는?',
-    choices:['온단면도','한쪽단면도(반단면도)','부분단면도','회전도시단면도'], answer:1,
-    ex:'대칭 물체는 절반만 잘라 <b>겉모양+단면</b>을 함께 보여주는 한쪽단면도가 편해요.' },
-  { q:'인접한 두 부품의 해칭을 <b>다르게</b> 하는 이유는?',
-    choices:['보기 좋으라고','서로 다른 부품임을 구분하려고','재료를 나타내려고','치수를 표시하려고'], answer:1,
-    ex:'해칭 방향·간격을 다르게 해서 <b>서로 다른 부품</b>임을 알 수 있게 해요.' },
-  { q:'다음 중 <b>길이 방향으로 단면하지 않는</b> 것은?',
-    choices:['본체(하우징)','덮개(커버)','축','관(파이프)'], answer:2,
-    ex:'축·키·볼트·너트·핀·리벳·기어의 이·리브·바퀴살은 길이 방향으로 자르지 않아요.' },
-  { t:'오늘 정리', figs:[[figSummary5(),'단면도 5종 한눈에']],
-    pts:['단면도 = 잘라서 <b>속을 보여주는</b> 그림',
-         '종류: <b>온단면 · 한쪽단면 · 부분단면 · 회전도시 · 계단단면</b>',
-         '해칭 <b>45°</b>, 인접 부품은 <b>다르게</b>, 같은 부품은 <b>똑같이</b>',
-         '절단선 + <b>화살표(보는 방향)</b> + 문자 → <b>A-A 단면도</b>',
-         '<b>축·키·볼트·핀·리브·기어이</b>는 길이 방향으로 안 자름'],
-    ask:'이제 직접 풀어볼까요? (닫기 → 모드 1~3 또는 종합 점검)' },
-];
-/* ── 개념을 슬라이드 단위로 자동 분할 (자동화설비 CBT 이론학습 방식) ── */
-/* 한 장에 담는 양 — 수업 중 넘기는 횟수를 줄이려고 항목 2개·160자에서 두 배로 늘렸다.
-   더 늘리면 뒷자리에서 글씨가 작아 보인다. */
-const SLIDE_ITEMS=4, SLIDE_CHARS=340, CHIP_PER=14;
-function lsPlain(x){ return String(x).replace(/<[^>]+>/g,''); }
-function lsChunk(items,maxN,maxC){
-  const out=[]; let cur=[], len=0;
-  items.forEach(it=>{
-    const L=lsPlain(it).length;
-    if(cur.length && (cur.length>=maxN || len+L>maxC)){ out.push(cur); cur=[]; len=0; }
-    cur.push(it); len+=L;
+/* 수업 슬라이드의 원고는 lesson.js, 화면은 links 의 공용 board-pro.js 다.
+   예전에는 이 자리에 자체 제작 슬라이드 엔진(LESSON·buildDeck·lsRender…)이 있었다.
+   저장소마다 뷰어가 갈라지는 것을 막으려고 2026-09-07 에 걷어냈다.
+   그림은 위쪽 fig* 함수를 lesson.js 의 LESSFIG 가 그대로 불러 쓴다. */
+function openBoard(){
+  if(!window.BoardPro || !(window.LESSON||[]).length){
+    alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
+  }
+  const ALL = window.LESSON, LF = window.LESSFIG || {};
+  const units = [];
+  ALL.forEach(s=>{ if(units.indexOf(s.u)<0) units.push(s.u); });
+  const menu = units.map(u=>{
+    const list = ALL.filter(s=>s.u===u);
+    return { icon:'🪚', title:u, desc:'슬라이드 '+list.length+'장 · '+list[0].t,
+             run:{ kind:'lesson', deck:list } };
   });
-  if(cur.length) out.push(cur);
-  return out;
-}
-/* 주제 하나가 [표지][그림][목록][질문] 넉 장으로 흩어져 수업 중 넘기는 횟수가 너무 많았다.
-   표지는 첫 장 머리글로, "함께 생각해보기"는 마지막 장 아래로 접어 넣어 장수를 줄인다. */
-function buildDeck(){
-  const out=[];
-  LESSON.forEach(tp=>{
-    if(tp.q){ out.push({kind:'quiz', q:tp.q, choices:tp.choices, answer:tp.answer, ex:tp.ex}); return; }
-    const made=[];
-    (tp.figs||[]).forEach(([svg,cap])=> made.push({kind:'fig', title:tp.t, svg, cap}));
-    if(tp.chips) lsChunk(NOSEC, CHIP_PER, 999).forEach((p,i,a)=> made.push({kind:'chips', title:tp.t+(a.length>1?` (${i+1}/${a.length})`:''), items:p}));
-    if(tp.pts) lsChunk(tp.pts, SLIDE_ITEMS, SLIDE_CHARS).forEach((p,i,a)=> made.push({kind:'list', title:tp.t+(a.length>1?` (${i+1}/${a.length})`:''), items:p}));
-    if(!made.length) made.push({kind:'cover', title:tp.t});   // 내용이 없는 주제만 표지를 따로 둔다
-    made[0].opening=tp.t;                                     // 첫 장이 표지를 겸한다
-    if(tp.ask) made[made.length-1].ask=tp.ask;                // 질문은 마지막 장 아래에
-    out.push(...made);
+  menu.push({ icon:'📚', wide:true, title:'전체 이어서 ('+ALL.length+'장)',
+              desc:'표시 방법부터 도형의 생략까지 순서대로 진행합니다.',
+              run:{ kind:'lesson', deck:ALL } });
+  menu.push({ icon:'⬜', wide:true, title:'빈 칠판',
+              desc:'슬라이드 없이 판서만. 절단선을 직접 그어 설명할 때.',
+              run:{ kind:'blank' } });
+  BoardPro.open({
+    title:'📽️ 단면도 규칙 · 수업 슬라이드',
+    sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
+        '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+    menu: menu,
+    fig: s => (s.fig && LF[s.fig]) ? LF[s.fig]() : ''
   });
-  return out;
-}
-let DECK=[], lsIdx=0, lsShown=false, lsKeyHandler=null, lsBlank=false, BLANKS=[];
-/* 안내 문구의 슬라이드 장수는 덱에서 그대로 읽어온다 (손으로 적어 둔 숫자가 실제와 어긋나 있었다) */
-(function(){ try{ const n=document.getElementById('ls-count'); if(n) n.textContent=buildDeck().length; }catch(e){} })();
-/* <b>핵심어</b>를 빈칸(?)으로 바꿔 학생에게 묻고, 눌러서 정답 공개 */
-function lsBlankify(html){
-  return String(html).replace(/<b>([\s\S]*?)<\/b>/g,(m,inner)=>{
-    const i=BLANKS.push(inner)-1;
-    return `<span class="blk" id="blk${i}" onclick="lsRevealBlank(${i})">?</span>`;
-  });
-}
-function lsRevealBlank(i){
-  const el=document.getElementById('blk'+i);
-  if(!el || el.classList.contains('on')) return;
-  el.innerHTML=BLANKS[i]; el.classList.add('on');
-}
-function lsRevealAllBlanks(){ BLANKS.forEach((v,i)=>lsRevealBlank(i)); }
-function lsToggleBlank(){ lsBlank=!lsBlank; lsRender(); }
-function openLesson(){
-  DECK=buildDeck();
-  lsIdx=0;
-  document.getElementById('screen-lesson').classList.remove('hidden');
-  document.body.classList.add('ls-open');
-  if(!lsKeyHandler){
-    lsKeyHandler = (e)=>{
-      if(document.getElementById('screen-lesson').classList.contains('hidden')) return;
-      const k=e.key;
-      if(k==='ArrowRight'||k===' '||k==='PageDown'){ e.preventDefault(); lsNext(); }
-      else if(k==='ArrowLeft'||k==='PageUp'){ e.preventDefault(); lsPrev(); }
-      else if(k==='q'||k==='Q'){ e.preventDefault(); lsReveal(); }
-      else if(k==='f'||k==='F'){ e.preventDefault(); lsFull(); }
-      else if(k==='Escape'){ closeLesson(); }
-    };
-    document.addEventListener('keydown', lsKeyHandler);
-  }
-  // 휴대폰: 좌우 스와이프로 넘기기
-  const body=document.getElementById('ls-body');
-  if(!body.dataset.swipe){
-    body.dataset.swipe='1';
-    let x0=null,y0=null;
-    body.addEventListener('touchstart', e=>{ const t=e.changedTouches[0]; x0=t.clientX; y0=t.clientY; }, {passive:true});
-    body.addEventListener('touchend', e=>{
-      if(x0===null) return;
-      const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0;
-      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5){ dx<0 ? lsNext() : lsPrev(); }
-      x0=null;
-    }, {passive:true});
-  }
-  lsRender();
-}
-function closeLesson(){
-  document.getElementById('screen-lesson').classList.add('hidden');
-  document.body.classList.remove('ls-open');
-  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
-}
-function lsFull(){
-  if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen().catch(()=>{}); }
-  else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
-}
-function lsNext(){ if(lsIdx<DECK.length-1){ lsIdx++; lsRender(); } }
-function lsPrev(){ if(lsIdx>0){ lsIdx--; lsRender(); } }
-function lsReveal(){
-  const s=DECK[lsIdx];
-  if(s.kind==='quiz'){ lsShown=true; lsPaintReveal(); return; }
-  if(!lsBlank){ lsBlank=true; lsRender(); return; }              // 빈칸 켜기
-  const left=BLANKS.some((v,i)=>{ const el=document.getElementById('blk'+i); return el && !el.classList.contains('on'); });
-  if(left){ lsRevealAllBlanks(); return; }                        // 남은 빈칸 모두 열기
-  lsBlank=false; lsRender();                                      // 다 열었으면 빈칸 끄기
-}
-function lsPaintReveal(){
-  const s=DECK[lsIdx];
-  const ask=document.getElementById('ls-ask'), ex=document.getElementById('ls-ex');
-  if(ask) ask.style.visibility = lsShown ? 'visible' : 'hidden';
-  if(s.kind==='quiz' && lsShown){
-    document.querySelectorAll('#ls-body .lq div').forEach((d,i)=>{ if(i===s.answer) d.classList.add('on'); });
-    if(ex) ex.style.visibility='visible';
-  }
-}
-function lsRender(){
-  lsShown=false; BLANKS=[];
-  const s=DECK[lsIdx];
-  document.getElementById('ls-step').textContent = `슬라이드 ${lsIdx+1} / ${DECK.length}`;
-  document.getElementById('ls-bar').style.width = ((lsIdx+1)/DECK.length*100)+'%';
-  document.getElementById('ls-prev').disabled = (lsIdx===0);
-  const nx=document.getElementById('ls-next');
-  nx.disabled = (lsIdx===DECK.length-1);
-  nx.textContent = (lsIdx===DECK.length-1) ? '끝' : '다음 →';
-
-  let html='';
-  const wrap = (inner)=> (lsBlank ? lsBlankify(inner) : inner);
-  // 주제의 첫 장이면 표지를 겸한 큰 머리글을 쓴다
-  const head = (t)=> s.opening
-    ? `<div class="lesson-open"><span>새 주제</span>${t}</div>`
-    : `<div class="lesson-sub">${t}</div>`;
-  if(s.kind==='quiz'){
-    html += `<div class="lesson-title">${s.q}</div>`;
-    html += `<div class="lq">`+s.choices.map(c=>`<div>${c}</div>`).join('')+`</div>`;
-    html += `<div class="lesson-ex" id="ls-ex" style="visibility:hidden">${s.ex}</div>`;
-  } else if(s.kind==='cover'){
-    html += `<div class="lesson-cover"><div class="lesson-title">${s.title}</div>
-             <div class="lesson-note">이 내용을 함께 알아봅시다</div></div>`;
-  } else if(s.kind==='fig'){
-    html += head(s.title);
-    html += `<div class="lesson-figs solo"><div class="lesson-fig">${s.svg}${s.cap?`<div class="cap">${s.cap}</div>`:''}</div></div>`;
-  } else if(s.kind==='chips'){
-    html += head(s.title);
-    html += `<div class="lesson-chips">`+s.items.map(n=>`<span class="chip no">🚫 ${n}</span>`).join('')+`</div>`;
-  } else if(s.kind==='list'){
-    html += head(s.title);
-    html += wrap(`<ul class="lesson-points">`+s.items.map(p=>`<li>${p}</li>`).join('')+`</ul>`);
-  } else if(s.kind==='ask'){
-    html += head(s.title);
-    html += `<div class="lesson-ask" id="ls-ask" style="visibility:visible"><small>함께 생각해보기</small>${s.text}</div>`;
-  }
-  if(s.ask) html += `<div class="lesson-ask tail" id="ls-ask" style="visibility:visible"><small>함께 생각해보기</small>${s.ask}</div>`;
-  if(lsBlank && BLANKS.length) html = `<div class="lesson-hintbar">🙋 빈칸을 학생에게 물어보고, <b>빈칸을 눌러</b> 정답을 확인하세요.</div>` + html;
-
-  const body=document.getElementById('ls-body');
-  body.innerHTML = html;
-  body.scrollTop = 0;
-
-  const rev=document.getElementById('ls-reveal');
-  const blankable = (s.kind==='list');
-  if(s.kind==='quiz'){ rev.textContent='정답 보기'; rev.disabled=false; }
-  else if(!blankable){ rev.textContent='🙈 빈칸'; rev.disabled=true; }
-  else if(!lsBlank){ rev.textContent='🙈 빈칸 켜기'; rev.disabled=false; }
-  else { rev.textContent='정답 열기'; rev.disabled=false; }
 }
 
 /* ============ 문제 생성 ============ */
@@ -1135,6 +811,17 @@ function submitResult(){
 }
 </script>
 <!-- 공용 기록 초기화 (교실 공용 PC용) -->
+<!-- 수업 슬라이드 — 원고(lesson.js) 는 이 저장소 것, 화면(board-pro.js) 은 links 의 공용 파일이다.
+     저장소에 사본을 두지 않는다. 화면을 고쳐야 하면 links 저장소에서 고친다. -->
+<script src="lesson.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
+<script>
+  (function(){ try{
+    const n=document.getElementById('ls-count');
+    if(n && window.LESSON) n.textContent = window.LESSON.length;
+  }catch(e){} })();
+</script>
+
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 </body>
