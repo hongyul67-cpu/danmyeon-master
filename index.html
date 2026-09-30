@@ -94,6 +94,8 @@
   .learn-fig{flex:1;min-width:130px;max-width:180px;text-align:center;}
   .learn-fig svg{width:100%;height:auto;background:var(--bg-deep);border-radius:8px;border:1px solid rgba(234,244,255,0.1);}
   .learn-fig .cap{font-size:0.82rem;color:var(--text-dim);margin-top:4px;}
+  .learn-gal{margin-top:14px;}
+  .learn-gal figure.fig figcaption{color:var(--text-dim);}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
   .chip{background:var(--bg-deep);border:1px solid rgba(234,244,255,0.16);border-radius:20px;padding:5px 11px;font-size:0.84rem;font-weight:700;}
   .chip.no{border-color:var(--wrong);color:#ffc9c9;}
@@ -279,11 +281,12 @@ function figOffset(cap){  // 계단단면도
     `<path class="ln ln-outline" d="M24 16 h92 v34 h-92 z"/>
      <circle class="ln ln-outline" cx="46" cy="26" r="6"/>
      <circle class="ln ln-outline" cx="96" cy="40" r="6"/>
-     <path class="ln ln-cut" d="M16 26 H46 V40 H116"/>
-     <path class="ln ln-cut-end" d="M16 26 H28 M40 26 H46 V33 M46 40 H52 M104 40 H116"/>
-     <polygon class="arrowm" points="20,26 28,22 28,30"/>
-     <polygon class="arrowm" points="112,40 104,36 104,44"/>
-     <text class="lbl acc" x="14" y="18">A</text><text class="lbl acc" x="118" y="34">A</text>
+     <path class="ln ln-cut" d="M14 26 H46 V40 H126"/>
+     <path class="ln ln-cut-end" d="M14 26 H24 M40 26 H46 V33 M46 40 H52 M116 40 H126"/>
+     <path class="ln ln-thin" d="M18 44 V34 M122 58 V48"/>
+     <polygon class="arrowm" points="18,27 14,35 22,35"/>
+     <polygon class="arrowm" points="122,41 118,49 126,49"/>
+     <text class="lbl acc" x="5" y="46">A</text><text class="lbl acc" x="127" y="62">A</text>
      <rect x="24" y="70" width="92" height="30" fill="url(#hA)"/>
      <path class="ln ln-outline" d="M24 70 h92 v30 h-92 z"/>
      <rect x="40" y="70" width="12" height="30" fill="var(--bg-deep)"/>
@@ -292,75 +295,7 @@ function figOffset(cap){  // 계단단면도
      <path class="ln ln-outline" d="M90 70 v30 M102 70 v30"/>
      ${cap?`<text class="lbl acc" x="70" y="112" text-anchor="middle">절단선이 꺾임</text>`:''}`, '0 0 140 120');
 }
-/* ── 수업용 추가 그림들 ── */
-function figNoSecShaft(){ // 축은 길이방향으로 자르지 않는다
-  return svgWrap(
-    `<text class="lbl" x="35" y="12" text-anchor="middle">이렇게 ❌</text>
-     <rect x="8" y="26" width="54" height="26" fill="url(#hA)"/>
-     <path class="ln ln-outline" d="M8 26 h54 v26 h-54 z"/>
-     <text class="lbl acc" x="37" y="66" text-anchor="middle" font-size="9">축을 잘라 해칭</text>
-     <text class="lbl" x="105" y="12" text-anchor="middle">이렇게 ⭕</text>
-     <rect x="78" y="26" width="54" height="26" fill="none"/>
-     <path class="ln ln-outline" d="M78 26 h54 v26 h-54 z"/>
-     <line class="ln ln-center" x1="72" y1="39" x2="138" y2="39"/>
-     <text class="lbl acc" x="105" y="66" text-anchor="middle" font-size="10">해칭 없음</text>
-     <text class="lbl" x="70" y="86" text-anchor="middle" font-size="10">속이 꽉 차 있어요</text>`, '0 0 140 96');
-}
-function figRibNoHatch(){ // 리브는 세로로 자를 때 해칭하지 않음
-  return svgWrap(
-    `<path class="ln ln-outline" d="M20 70 h100 v-12 h-100 z"/>
-     <rect x="20" y="58" width="100" height="12" fill="url(#hA)"/>
-     <path class="ln ln-outline" d="M62 58 L62 20 L78 20 L78 58"/>
-     <text class="lbl acc" x="70" y="16" text-anchor="middle" font-size="10">리브 = 해칭 안 함</text>
-     <text class="lbl" x="70" y="86" text-anchor="middle" font-size="10">밑판은 해칭, 리브는 그대로</text>`, '0 0 140 96');
-}
-function figHatchSamePart(){ // 같은 부품은 떨어져 있어도 같은 해칭
-  return svgWrap(
-    `<rect x="14" y="26" width="34" height="40" fill="url(#hA)"/>
-     <path class="ln ln-outline" d="M14 26 h34 v40 h-34 z"/>
-     <rect x="92" y="26" width="34" height="40" fill="url(#hA)"/>
-     <path class="ln ln-outline" d="M92 26 h34 v40 h-34 z"/>
-     <text class="lbl acc" x="70" y="50" text-anchor="middle" font-size="10">같은 부품</text>
-     <text class="lbl" x="70" y="86" text-anchor="middle" font-size="10">떨어져도 똑같이</text>`, '0 0 140 96');
-}
-function figHatchBreak(){ // 글자 자리는 해칭을 끊는다
-  return svgWrap(
-    `<rect x="16" y="24" width="108" height="44" fill="url(#hA)"/>
-     <path class="ln ln-outline" d="M16 24 h108 v44 h-108 z"/>
-     <rect x="52" y="36" width="38" height="20" fill="var(--bg-deep)"/>
-     <text class="lbl acc" x="71" y="50" text-anchor="middle" font-size="13" font-weight="800">Ø30</text>
-     <text class="lbl" x="70" y="86" text-anchor="middle" font-size="10">글자 자리는 해칭을 끊어요</text>`, '0 0 140 96');
-}
-function figThinPlate(){ // 얇은 판은 굵은 실선으로
-  return svgWrap(
-    `<rect x="18" y="34" width="104" height="5" fill="var(--line-color)"/>
-     <text class="lbl acc" x="70" y="28" text-anchor="middle" font-size="10">개스킷·박판</text>
-     <text class="lbl" x="70" y="58" text-anchor="middle" font-size="10">너무 얇아 해칭이 안 되면</text>
-     <text class="lbl acc" x="70" y="74" text-anchor="middle" font-size="11" font-weight="800">굵은 실선으로 칠해 표시</text>`, '0 0 140 96');
-}
-function figArrowView(){ // 화살표 = 보는 방향
-  return svgWrap(
-    `<path class="ln ln-outline" d="M40 30 h60 v40 h-60 z"/>
-     <path class="ln ln-cut" d="M70 14 V86"/>
-     <polygon class="arrowm" points="70,20 62,28 78,28"/>
-     <text class="lbl acc" x="70" y="10" text-anchor="middle" font-size="11">A</text>
-     
-     <text class="lbl" x="70" y="94" text-anchor="middle" font-size="10">화살표 쪽에서 본 단면</text>`, '0 0 140 100');
-}
-function figCombined(){ // 조합에 의한 단면도 — 절단면 2개 이상
-  return svgWrap(
-    `<circle class="ln ln-outline" cx="60" cy="52" r="34"/>
-     <circle class="ln ln-outline" cx="60" cy="52" r="10"/>
-     <circle class="ln ln-outline" cx="60" cy="24" r="6"/>
-     <circle class="ln ln-outline" cx="84" cy="68" r="6"/>
-     <path class="ln ln-cutting" d="M60 12 L60 52 L92 76" fill="none"/>
-     <path d="M56 14 l4 -7 l4 7 z" fill="var(--accent)"/>
-     <path d="M88 80 l7 -3 l-3 -7 z" fill="var(--accent)"/>
-     <text class="lbl acc" x="60" y="6" text-anchor="middle" font-size="9">A</text>
-     <text class="lbl acc" x="103" y="80" text-anchor="middle" font-size="9">A</text>
-`,
-    '0 0 120 96');
-}
+/* ── 수업용 추가 그림 (도형의 생략 · 5종 한눈에) — 나머지 수업 그림은 figs.js 로 옮겼다(2026-09-30) ── */
 function figOmitSym(){ // 도형의 생략 — 대칭 · 반복 · 중간
   return svgWrap(
     `<text class="lbl acc" x="8" y="12" font-size="9">① 대칭 생략</text>
@@ -430,8 +365,9 @@ function figHatchPair(mode){
 function figCutLine(kind){
   // kind: 'good'(가는 1점 쇄선 + 끝만 굵게 + 화살표 + 문자) | 'thin'(가는 실선) | 'dash'(파선) | 'noarrow'(화살표 없음)
   const body = `<path class="ln ln-outline" d="M18 30 h84 v40 h-84 z"/>`;
-  const arrows = `<polygon class="arrowm" points="14,50 22,46 22,54"/><polygon class="arrowm" points="106,50 98,46 98,54"/>`;
-  const letters = `<text class="lbl acc" x="10" y="42">A</text><text class="lbl acc" x="108" y="42">A</text>`;
+  /* 화살표는 절단선에 직각 — 보는 쪽(아래)에서 절단선 끝을 향한다 (교과서 105쪽) */
+  const arrows = `<path class="ln ln-thin" d="M14 70 V58 M106 70 V58"/><polygon class="arrowm" points="14,51 10,59 18,59"/><polygon class="arrowm" points="106,51 102,59 110,59"/>`;
+  const letters = `<text class="lbl acc" x="10" y="84">A</text><text class="lbl acc" x="102" y="84">A</text>`;
   /* KS B 0001 — 절단선은 가는 1점 쇄선으로 긋고, 끝부분(과 방향이 바뀌는 곳)만 굵게 */
   const endsThick = `<path class="ln ln-cut-end" d="M10 50 H24"/><path class="ln ln-cut-end" d="M96 50 H110"/>`;
   if(kind==='good')    return svgWrap(body + `<path class="ln ln-cut" d="M10 50 H110"/>` + endsThick + arrows + letters, '0 0 120 88');
@@ -446,14 +382,12 @@ const YESSEC = ['본체(하우징)','덮개(커버)','플랜지','관(파이프)
 function renderLearn(){
   const cards = [
     {h:'왜 단면도를 그릴까?', p:'속이 빈 부품을 겉에서만 그리면 숨은선(파선)이 잔뜩 겹쳐 알아보기 어려워요. 그래서 물체를 <b>잘라낸 것처럼</b> 그려 속 모양을 <b>굵은 실선</b>으로 뚜렷하게 보여주는 것이 단면도예요.'},
-    {h:'단면도 5가지', figs:SECTYPES.map(s=>[s.fig(true), s.name]),
-     p:'상황에 맞게 골라 써요. <b>대칭</b>이면 한쪽단면도, <b>일부만</b> 보고 싶으면 부분단면도, <b>떨어진 구멍</b>을 한 번에 보려면 계단단면도!'},
+    {h:'단면도 5가지',
+     p:'상황에 맞게 골라 써요. <b>대칭</b>이면 한쪽단면도, <b>일부만</b> 보고 싶으면 부분단면도, <b>떨어진 구멍</b>을 한 번에 보려면 계단단면도!<br><span style="color:var(--text-dim);font-size:0.88rem">※ 교과서에는 절단면 2개를 한 평면으로 펴서 그리는 <b>조합에 의한 단면도</b>까지 6가지가 나와요(맨 끝 그림).</span>'},
     {h:'해칭(자른 면 빗금) 규칙',
-     figs:[[figHatchPair('good'),'인접 부품 = 방향을 반대로 ⭕'],[figHatchPair('same'),'같은 방향·간격 ❌']],
-     p:'• 자른 면에는 <b>45° 가는 실선</b>을 일정한 간격으로 그어요.<br>• <b>인접한 다른 부품</b>은 해칭 방향을 반대로 하거나 간격을 다르게 해 구분해요.<br>• <b>같은 부품</b>이 떨어져 보여도 해칭은 <b>똑같이</b> 그려요.<br>• 해칭 자리에 <b>글자·치수</b>가 오면 그 부분 해칭은 <b>끊어</b>줘요.'},
+     p:'• 자른 면에는 <b>45° 가는 실선</b>을 <b>2~3mm</b> 간격으로 일정하게 그어요.<br>• <b>인접한 다른 부품</b>은 해칭 방향을 반대로 하거나 간격을 다르게 해 구분해요.<br>• <b>같은 부품</b>이 떨어져 보여도 해칭은 <b>똑같이</b> 그려요.<br>• 해칭 자리에 <b>글자·치수</b>가 오면 그 부분 해칭은 <b>끊어</b>줘요.<br>• 개스킷·박판처럼 <b>아주 얇으면</b> 해칭 대신 <b>아주 굵은 실선</b> 하나로 그려요(겹치면 0.7mm 이상 틈).'},
     {h:'절단선과 화살표',
-     figs:[[figCutLine('good'),'1점 쇄선(끝만 굵게) + 화살표 + A ⭕'],[figCutLine('thin'),'가는 실선 ❌']],
-     p:'어디를 잘랐는지 <b>절단선(1점 쇄선)</b>으로 표시하고, 양 끝 <b>화살표</b>로 <b>보는 방향</b>을 나타내요. 옆에 <b>A</b> 같은 문자를 붙여 그 단면을 <b>A-A 단면도</b>라고 불러요.<br><span style="color:var(--text-dim);font-size:0.88rem">※ KS B 0001 — 절단선은 <b>가는 1점 쇄선</b>으로 긋고, <b>끝부분과 방향이 바뀌는 곳만</b> 굵게 그려요.</span>'},
+     p:'어디를 잘랐는지 <b>절단선(1점 쇄선)</b>으로 표시하고, 양 끝 <b>화살표</b>로 <b>보는 방향</b>을 나타내요. 화살표는 절단선에 <b>직각</b>으로 붙여요. 옆에 <b>A</b> 같은 문자를 붙여 그 단면을 <b>A-A 단면도</b>라고 불러요.<br><span style="color:var(--text-dim);font-size:0.88rem">※ KS B 0001 — 절단선은 <b>가는 1점 쇄선</b>으로 긋고, <b>끝부분과 방향이 바뀌는 곳만</b> 굵게 그려요.</span>'},
     {h:'길이 방향으로 자르지 않는 부품', chips:true,
      p:'잘라도 속이 꽉 차 있어 <b>의미가 없거나</b>, 자르면 오히려 <b>오해를 주는</b> 부품은 길이 방향으로 단면하지 않아요. 시험에 자주 나오니 꼭 외워두세요!'},
     {h:'외우는 요령', p:'“<b>축·키·핀·볼트·너트·와셔·리벳·작은나사</b>” = 체결하거나 힘을 전하는 <b>꽉 찬 막대</b> 종류.<br>“<b>기어의 이·베어링 볼/롤러·리브·바퀴살(암)</b>” = 자르면 모양이 이상해져 오해를 주는 것들.<br>반대로 <b>본체·커버·파이프</b>처럼 속이 빈 것은 잘라야 잘 보여요.'},
@@ -465,32 +399,17 @@ function renderLearn(){
     if(c.chips) chip = `<div class="chips">`+NOSEC.map(n=>`<span class="chip no">🚫 ${n}</span>`).join('')+`</div>`
                      + `<p style="margin-top:10px">반대로 <b>단면으로 그리는</b> 것들:</p>`
                      + `<div class="chips">`+YESSEC.map(n=>`<span class="chip yes">✅ ${n}</span>`).join('')+`</div>`;
-    return `<div class="learn-card"><h3>${c.h}</h3>${fig}<p>${c.p}</p>${chip}</div>`;
+    /* 그림(figs.js) — 그 카드 제목이 cards 에 들어 있는 그림을 차례대로. 누르면 크게 */
+    const keys = window.FIGS ? Object.keys(FIGS).filter(k=>(FIGS[k].cards||[]).indexOf(c.h)>=0) : [];
+    const gal = (keys.length && window.FIG) ? `<div class="learn-gal">${FIG.gallery(keys)}</div>` : '';
+    return `<div class="learn-card"><h3>${c.h}</h3>${fig}<p>${c.p}</p>${chip}${gal}</div>`;
   }).join('');
 }
 
-/* ============ 수업 슬라이드에 쓰는 그림 ============ */
-function figCompare(){ // 겉모양(숨은선 복잡) vs 단면도
-  return svgWrap(
-    `<text class="lbl" x="36" y="14" text-anchor="middle">겉모양만</text>
-     <path class="ln ln-outline" d="M10 24 h52 v56 h-52 z"/>
-     <line class="ln ln-hidden" x1="20" y1="24" x2="20" y2="80"/>
-     <line class="ln ln-hidden" x1="30" y1="24" x2="30" y2="80"/>
-     <line class="ln ln-hidden" x1="42" y1="24" x2="42" y2="80"/>
-     <line class="ln ln-hidden" x1="52" y1="24" x2="52" y2="80"/>
-     <line class="ln ln-hidden" x1="10" y1="42" x2="62" y2="42"/>
-     <line class="ln ln-hidden" x1="10" y1="62" x2="62" y2="62"/>
-     <text class="lbl acc" x="104" y="14" text-anchor="middle">단면도</text>
-     <rect x="78" y="24" width="52" height="18" fill="url(#hA)"/>
-     <rect x="78" y="62" width="52" height="18" fill="url(#hA)"/>
-     <path class="ln ln-outline" d="M78 24 h52 v18 h-52 z"/>
-     <path class="ln ln-outline" d="M78 62 h52 v18 h-52 z"/>
-     <line class="ln ln-center" x1="72" y1="52" x2="136" y2="52"/>`, '0 0 140 92');
-}
 /* 수업 슬라이드의 원고는 lesson.js, 화면은 links 의 공용 board-pro.js 다.
    예전에는 이 자리에 자체 제작 슬라이드 엔진(LESSON·buildDeck·lsRender…)이 있었다.
    저장소마다 뷰어가 갈라지는 것을 막으려고 2026-09-07 에 걷어냈다.
-   그림은 위쪽 fig* 함수를 lesson.js 의 LESSFIG 가 그대로 불러 쓴다. */
+   그림은 figs.js(배우기와 같은 그림)와 위쪽 fig* 함수를 lesson.js 의 LESSFIG 가 불러 쓴다. */
 function openBoard(){
   if(!window.BoardPro || !(window.LESSON||[]).length){
     alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
@@ -813,6 +732,9 @@ function submitResult(){
 <!-- 공용 기록 초기화 (교실 공용 PC용) -->
 <!-- 수업 슬라이드 — 원고(lesson.js) 는 이 저장소 것, 화면(board-pro.js) 은 links 의 공용 파일이다.
      저장소에 사본을 두지 않는다. 화면을 고쳐야 하면 links 저장소에서 고친다. -->
+<!-- 그림 — 그리는 도구(fig.js)는 links 의 공용 파일, 그림 모음(figs.js)은 이 저장소 것. lesson.js 보다 먼저 -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="figs.js"></script>
 <script src="lesson.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>

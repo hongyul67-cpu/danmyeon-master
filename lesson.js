@@ -7,13 +7,11 @@
        「Ⅲ_03 단면도 및 여러 도형 그리기」 24장 — 교과서 105~112쪽
        (단면도의 표시 방법 / 종류와 특징 8가지 / 도형의 생략 3가지)
      · 이 도구가 2026-07~08 에 쓰던 자체 수업모드 원고 19주제 — 내용을 그대로 옮겼다
-   ▸ 그림은 도구가 이미 가진 것을 그대로 쓴다 (규격 5)
-     figCompare · figFull · figHalf · figPartial · figOffset · figRevolved ·
-     figCombined · figHatchPair · figHatchSamePart · figHatchBreak · figThinPlate ·
-     figCutLine · figArrowView · figNoSecShaft · figRibNoHatch · figOmitSym · figSummary5
-     — 전부 index.html 위쪽에 이미 있는 것이다. 여기서 다시 그리지 않는다.
-   ▸ 그림의 캡션은 인자 없이 부른다(cap 생략) — 캡션이 정답을 알려 주면 안 된다.
-     설명이 필요하면 슬라이드의 cap: 에 적되, 그 장의 퀴즈 정답은 피한다.
+   ▸ 그림 — figs.js(배우기 카드와 **같은 그림**, links/fig.js 로 그림)를 FIG.svgOf('키') 로 부른다(2026-09-30 그림03).
+     figs.js 에 없는 figOmitSym · figSummary5 두 개만 index.html 의 옛 그림을 그대로 쓴다.
+     (옛 figCompare · figNoSecShaft · figRibNoHatch · figHatchSamePart · figHatchBreak · figThinPlate ·
+      figArrowView · figCombined 는 figs.js 로 옮기며 index.html 에서 지웠다)
+   ▸ 그림의 캡션은 슬라이드의 cap: 에 따로 적는다 — 그 장의 퀴즈 정답은 피한다.
    ▸ 배우기 카드는 그대로 둔다. 슬라이드는 별도의 덱이다.
    ══════════════════════════════════════════════════════════════ */
 (function () {
@@ -39,14 +37,16 @@
       return (typeof f === 'function') ? f(arg) : '';
     };
   }
+  function N(key) {                       /* figs.js 의 그림 — 배우기 카드와 같은 그림 */
+    return function () { return (window.FIG && FIG.has(key)) ? FIG.svgOf(key) : ''; };
+  }
   var FIGS = {
-    compare: G('figCompare'),
-    full: G('figFull'), half: G('figHalf'), partial: G('figPartial'),
-    offset: G('figOffset'), revolved: G('figRevolved'), combined: G('figCombined'),
-    hatchGood: G('figHatchPair', 'good'), hatchSame: G('figHatchPair', 'same'),
-    hatchPart: G('figHatchSamePart'), hatchBreak: G('figHatchBreak'),
-    thin: G('figThinPlate'), cut: G('figCutLine', 'good'), cutBad: G('figCutLine', 'thin'),
-    arrow: G('figArrowView'), noSec: G('figNoSecShaft'), rib: G('figRibNoHatch'),
+    compare: N('compare'), cutIdea: N('cutIdea'),
+    full: N('full'), half: N('half'), partial: N('partial'),
+    offset: N('offset'), revolved: N('revolved'), combined: N('combined'),
+    hatchRule: N('hatchRule'), hatchAdj: N('hatchAdj'), hatchSame: N('hatchSame'), hatchBreak: N('hatchBreak'),
+    thin: N('thin'), cutLine: N('cutLine'), cutBad: N('cutBad'), viewDir: N('viewDir'),
+    shaftNoSec: N('shaftNoSec'), noSecAssy: N('noSecAssy'), rib: N('rib'),
     omit: G('figOmitSym'), summary: G('figSummary5')
   };
 
@@ -63,7 +63,7 @@
       anso: ['외형선', '숨은선', '중심선', '치수선'], ansa: 1,
       anse: '속 모양을 <b>숨은선 대신 외형선</b>으로 나타내는 것이 단면도다. 그래서 숨은선이 줄어든다.' },
 
-    { u: 'Ⅰ. 단면도의 표시 방법', t: '단면도란 무엇인가', fig: 'full',
+    { u: 'Ⅰ. 단면도의 표시 방법', t: '단면도란 무엇인가', fig: 'cutIdea',
       cap: '절단했다고 가정하고 그린 그림',
       pts: ['<b>단면도</b> — 물체를 투상할 때 필요한 부위를 <b>{{절단했다고 가정}}</b>한 상태로 투상한 그림.',
             '실제로 부품을 자르는 것이 아니다. <b>도면 위에서만</b> 자른다.',
@@ -74,7 +74,7 @@
       anso: ['해칭', '스머징', '숨은선을 촘촘히 긋기', '아주 얇으면 굵은 실선'], ansa: 2,
       anse: '숨은선은 <b>보이지 않는 부분</b>을 나타내는 선이다. 단면 표시와는 관계가 없다.' },
 
-    { u: 'Ⅰ. 단면도의 표시 방법', t: '해칭 — 45°, 2~3mm', fig: 'hatchGood',
+    { u: 'Ⅰ. 단면도의 표시 방법', t: '해칭 — 45°, 2~3mm', fig: 'hatchRule',
       cap: '가는 실선을 일정한 간격으로',
       pts: ['해칭은 중심선에 대하여 <b>{{45°}}</b> 의 <b>가는 실선</b>으로 긋는다.',
             '간격은 <b>{{2~3mm}}</b> 가 적당하다. 단면이 크면 그에 맞춰 일정하게 넓혀도 된다.',
@@ -85,17 +85,17 @@
       anso: ['30°, 굵은 실선', '45°, 가는 실선', '60°, 가는 파선', '45°, 굵은 실선'], ansa: 1,
       anse: '중심선에 대하여 <b>45°</b>, <b>가는 실선</b>이다. 간격은 2~3mm.' },
 
-    { u: 'Ⅰ. 단면도의 표시 방법', t: '인접한 두 부품은 다르게', fig: 'hatchSame',
-      cap: '이렇게 그리면 안 되는 예',
+    { u: 'Ⅰ. 단면도의 표시 방법', t: '인접한 두 부품은 다르게', fig: 'hatchAdj',
+      cap: '방향을 반대로 · 간격을 다르게 · 똑같이(잘못)',
       pts: ['부품이 <b>2개 이상 인접</b>할 때는 해칭선의 <b>{{방향}}</b> 이나 각도를 바꾸거나 <b>간격</b>을 다르게 한다.',
             '방향도 간격도 같으면 <b>한 덩어리</b>로 붙어 보인다.',
             '조립도에서 부품을 세는 기준이 바로 이 해칭이다.'],
-      ask: '위 그림처럼 두 부품을 똑같이 해칭하면, 도면을 받은 사람은 부품이 몇 개라고 셀까요?',
+      ask: '맨 오른쪽 그림처럼 두 부품을 똑같이 해칭하면, 도면을 받은 사람은 부품이 몇 개라고 셀까요?',
       ansq: '인접한 두 부품의 해칭을 다르게 하는 까닭은?',
       anso: ['보기 좋으라고', '재료를 나타내려고', '서로 다른 부품임을 구분하려고', '치수를 표시하려고'], ansa: 2,
       anse: '해칭의 방향·각도·간격을 달리해 <b>서로 다른 부품</b>임을 알아보게 한다.' },
 
-    { u: 'Ⅰ. 단면도의 표시 방법', t: '절단선 · 화살표 · 문자', fig: 'cut',
+    { u: 'Ⅰ. 단면도의 표시 방법', t: '절단선 · 화살표 · 문자', fig: 'cutLine',
       cap: '절단 위치 · 보는 방향 · 이름을 함께 적는다',
       pts: ['<b>절단선</b> — 어디를 잘랐는지 표시한다. <b>{{가는 1점 쇄선}}</b> 으로 긋고 끝부분과 방향이 바뀌는 곳만 굵게 한다.',
             '<b>화살표</b> — 그 단면을 <b>어느 쪽에서 보는지</b>를 나타낸다.',
@@ -119,7 +119,7 @@
       anse: '전체를 한 평면으로 자른 것이 <b>온단면도(전 단면도)</b>다.' },
 
     { u: 'Ⅱ. 단면도의 종류', t: '② 한쪽 단면도 (반단면도)', fig: 'half',
-      cap: '왼쪽은 겉모양, 오른쪽은 단면',
+      cap: '위쪽은 단면, 아래쪽은 겉모양',
       pts: ['상하 또는 좌우가 <b>{{대칭}}</b> 인 물체의 <b>1/4</b> 을 절단해 없앤 것.',
             '반은 <b>외형</b>, 반은 <b>단면</b> — 한 그림에서 둘을 같이 본다.',
             '외형을 그린 쪽에는 <b>{{숨은선을 그리지 않는다}}</b>.',
@@ -152,7 +152,7 @@
       anse: '어디를 어떻게 꺾어 잘랐는지 알 수 없으면 그림을 읽을 수 없다. <b>절단선</b>을 반드시 그린다.' },
 
     { u: 'Ⅱ. 단면도의 종류', t: '⑤ 회전 도시 단면도', fig: 'revolved',
-      cap: '단면을 그 자리에 겹쳐 그렸다',
+      cap: '암의 단면을 90° 돌려 그 자리에 그렸다',
       pts: ['핸들·바퀴의 <b>암</b>, <b>{{리브}}</b>, 훅, 축처럼 일반 투상으로는 모양을 알기 어려운 것에 쓴다.',
             '축 방향에 <b>수직</b>으로 자른 뒤 그 절단면을 <b>{{90° 회전}}</b> 시켜 그 자리에 그린다.',
             '투상도와 <b>겹쳐</b> 그릴 때는 <b>가는 실선</b>, 투상을 생략하고 그릴 때는 굵은 실선.'],
@@ -174,7 +174,7 @@
       anse: '②는 한쪽 단면도, ③은 부분단면도, ④는 회전 도시 단면도의 설명이다.' },
 
     /* ═══ Ⅲ. 해칭을 더 정확하게 (교과서 105 · 109쪽) ═══ */
-    { u: 'Ⅲ. 해칭을 더 정확하게', t: '같은 부품은 같은 해칭', fig: 'hatchPart',
+    { u: 'Ⅲ. 해칭을 더 정확하게', t: '같은 부품은 같은 해칭', fig: 'hatchSame',
       cap: '떨어져 보여도 한 부품이다',
       pts: ['한 부품이 <b>떨어져</b> 보이더라도 해칭의 방향과 간격은 <b>{{똑같이}}</b> 그린다.',
             '다르게 그리면 <b>다른 부품</b>으로 읽힌다.',
@@ -205,7 +205,7 @@
       anse: '전부 검게 칠하면 몇 장인지 알 수 없다. <b>0.7mm 이상 틈</b>을 주어 구분한다.' },
 
     /* ═══ Ⅳ. 화살표와 보는 방향 ═══ */
-    { u: 'Ⅳ. 보는 방향', t: '화살표가 바뀌면 그림이 바뀐다', fig: 'arrow',
+    { u: 'Ⅳ. 보는 방향', t: '화살표가 바뀌면 그림이 바뀐다', fig: 'viewDir',
       cap: '화살표 쪽에서 본 모습을 그린다',
       pts: ['절단선 양 끝의 화살표는 <b>{{보는 방향}}</b> 이다.',
             '방향을 반대로 하면 <b>좌우가 뒤집힌</b> 단면이 나온다.',
@@ -227,7 +227,7 @@
       anse: '<b>외형선 &gt; 숨은선 &gt; 절단선 &gt; 중심선 &gt; 무게중심선 &gt; 치수보조선</b> 순이다.' },
 
     /* ═══ Ⅴ. 길이 방향으로 절단하지 않는 부품 (교과서 109쪽) ═══ */
-    { u: 'Ⅴ. 자르지 않는 부품', t: '자르면 오히려 모른다', fig: 'noSec',
+    { u: 'Ⅴ. 자르지 않는 부품', t: '자르면 오히려 모른다', fig: 'shaftNoSec',
       cap: '축을 길이 방향으로 자른 잘못된 예',
       pts: ['잘라도 속이 <b>꽉 차</b> 의미가 없거나, 자르면 오히려 <b>{{이해할 수 없게}}</b> 되는 부품이 있다.',
             '이런 부품은 원칙적으로 <b>길이 방향으로 절단하지 않는다</b>.',
@@ -237,7 +237,8 @@
       anso: ['그리기가 어려워서', '해칭할 자리가 없어서', '잘라도 의미가 없거나 오히려 이해하기 어려워서', '규격이 없어서'], ansa: 2,
       anse: '속이 꽉 차 있어 <b>잘라도 얻을 것이 없고</b>, 오히려 덩어리처럼 보여 오해를 준다.' },
 
-    { u: 'Ⅴ. 자르지 않는 부품', t: '외워 둘 목록',
+    { u: 'Ⅴ. 자르지 않는 부품', t: '외워 둘 목록', fig: 'noSecAssy',
+      cap: '조립 단면도 — 축·키·볼트는 해칭하지 않았다',
       pts: ['축 · 핀 · 볼트 · 너트 · 와셔 · 작은 나사 · 리벳 · <b>{{키}}</b> · 테이퍼 핀',
             '볼 베어링의 <b>볼</b>과 롤러 · <b>{{리브}}</b> · 웨브 · 바퀴의 암 · <b>기어의 이</b>',
             '반대로 <b>단면으로 그리는</b> 것 — 본체(하우징) · 덮개 · 플랜지 · 관(파이프) · 기어의 몸통 · 실린더 블록.',
