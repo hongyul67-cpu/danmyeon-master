@@ -8,9 +8,9 @@
 <title>단면도 규칙 마스터</title>
 <style>
   :root{
-    --bg:#0b2540; --bg-deep:#081b30; --panel:#123459; --panel-light:#1c4474;
-    --line-color:#eaf4ff; --text:#eaf4ff; --text-dim:#9fc1e0;
-    --accent:#ffb454; --correct:#5fd86f; --wrong:#ff6b6b; --grid:rgba(234,244,255,0.06);
+    --bg:#f6f7fb; --bg-deep:#eef1f7; --panel:#ffffff; --panel-light:#f3f5fa;
+    --line-color:#2b2f3a; --text:#2b2f3a; --text-dim:#5f667a;
+    --accent:#4a7dff; --correct:#2c9a3f; --wrong:#e0405a; --grid:transparent;
   }
   *{box-sizing:border-box;}
   body{
@@ -26,44 +26,44 @@
   h1{font-size:1.5rem;letter-spacing:0.02em;margin:0 0 4px;}
   .subtitle{color:var(--text-dim);font-size:0.95rem;margin-bottom:20px;}
   .top-eyebrow{font-size:0.75rem;letter-spacing:0.18em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;font-weight:700;}
-  .panel{background:var(--panel);border:1px solid rgba(234,244,255,0.12);border-radius:14px;padding:22px;margin-bottom:18px;}
+  .panel{background:var(--panel);border:1px solid rgba(43,47,58,0.12);border-radius:14px;padding:22px;margin-bottom:18px;}
   .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   @media (max-width:560px){.mode-grid{grid-template-columns:1fr;}}
-  .mode-card{background:var(--panel-light);border:1px solid rgba(234,244,255,0.14);border-radius:12px;padding:18px;text-align:left;cursor:pointer;color:var(--text);transition:transform .15s, border-color .15s;}
+  .mode-card{background:var(--panel-light);border:1px solid rgba(43,47,58,0.14);border-radius:12px;padding:18px;text-align:left;cursor:pointer;color:var(--text);transition:transform .15s, border-color .15s;}
   .mode-card:hover{transform:translateY(-2px);border-color:var(--accent);}
   .mode-card .num{font-size:0.75rem;color:var(--accent);font-weight:700;letter-spacing:0.1em;}
   .mode-card .title{font-size:1.12rem;font-weight:700;margin:6px 0 4px;}
   .mode-card .desc{font-size:0.87rem;color:var(--text-dim);line-height:1.4;}
-  .btn{appearance:none;border:none;border-radius:10px;background:var(--accent);color:#1a1306;font-weight:700;font-size:1rem;padding:14px 20px;cursor:pointer;min-height:52px;}
+  .btn{appearance:none;border:none;border-radius:10px;background:var(--accent);color:#ffffff;font-weight:700;font-size:1rem;padding:14px 20px;cursor:pointer;min-height:52px;}
   .btn:hover{filter:brightness(1.06);}
-  .btn.secondary{background:transparent;border:1px solid rgba(234,244,255,0.3);color:var(--text);}
+  .btn.secondary{background:transparent;border:1px solid rgba(43,47,58,0.3);color:var(--text);}
   .btn:disabled{opacity:0.4;cursor:not-allowed;}
   @media (max-width:560px){ .btn{min-height:56px;} }
   .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:6px;}
   .progress{font-size:0.9rem;color:var(--text-dim);}
   .score-pill{background:var(--panel-light);border-radius:20px;padding:4px 12px;font-size:0.85rem;color:var(--accent);font-weight:700;}
   .prompt{font-size:1.05rem;margin:14px 0 12px;line-height:1.5;}
-  .stagebox{display:flex;justify-content:center;background:var(--bg-deep);border:1px solid rgba(234,244,255,0.12);border-radius:12px;padding:16px;margin-bottom:12px;}
+  .stagebox{display:flex;justify-content:center;background:var(--bg-deep);border:1px solid rgba(43,47,58,0.12);border-radius:12px;padding:16px;margin-bottom:12px;}
   .stagebox svg{max-width:300px;width:100%;height:auto;}
   .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
   @media (max-width:480px){.choices{grid-template-columns:1fr;}}
-  .choice-btn{background:var(--panel-light);border:2px solid rgba(234,244,255,0.16);border-radius:10px;color:var(--text);font-size:0.95rem;font-weight:600;padding:14px 16px;cursor:pointer;text-align:center;min-height:54px;display:flex;align-items:center;justify-content:center;}
+  .choice-btn{background:var(--panel-light);border:2px solid rgba(43,47,58,0.16);border-radius:10px;color:var(--text);font-size:0.95rem;font-weight:600;padding:14px 16px;cursor:pointer;text-align:center;min-height:54px;display:flex;align-items:center;justify-content:center;}
   @media (max-width:560px){ .choice-btn{padding:16px;min-height:60px;font-size:1rem;} }
   .choice-btn:hover{border-color:var(--accent);}
-  .choice-btn.selected{border-color:var(--accent);background:rgba(255,180,84,0.16);box-shadow:0 0 0 2px rgba(255,180,84,0.35) inset;}
-  .choice-btn.correct{background:rgba(95,216,111,0.18);border-color:var(--correct);}
-  .choice-btn.wrong{background:rgba(255,107,107,0.18);border-color:var(--wrong);}
+  .choice-btn.selected{border-color:var(--accent);background:rgba(74,125,255,0.16);box-shadow:0 0 0 2px rgba(74,125,255,0.35) inset;}
+  .choice-btn.correct{background:rgba(44,154,63,0.18);border-color:var(--correct);}
+  .choice-btn.wrong{background:rgba(224,64,90,0.18);border-color:var(--wrong);}
   .choice-btn:disabled{cursor:default;}
   .choice-btn svg{width:100%;height:92px;}
   .choice-btn.hasimg{padding:8px;}
-  .feedback{margin-top:14px;padding:14px 16px;border-radius:10px;background:rgba(234,244,255,0.06);border-left:4px solid var(--accent);font-size:0.95rem;line-height:1.5;display:none;}
+  .feedback{margin-top:14px;padding:14px 16px;border-radius:10px;background:rgba(43,47,58,0.06);border-left:4px solid var(--accent);font-size:0.95rem;line-height:1.5;display:none;}
   .feedback.show{display:block;}
   .feedback.ok{border-left-color:var(--correct);}
   .feedback.bad{border-left-color:var(--wrong);}
   /* 오답노트 (종합 점검) — 규약 §2 */
   .rvbox{margin:14px 0;text-align:left;}
   .rvhead{font-weight:800;font-size:1.05rem;margin-bottom:8px;}
-  .rvcard{border:1px solid rgba(234,244,255,0.18);border-radius:12px;padding:12px;margin-bottom:10px;}
+  .rvcard{border:1px solid rgba(43,47,58,0.18);border-radius:12px;padding:12px;margin-bottom:10px;}
   .rvno{font-size:0.82rem;opacity:0.75;margin-bottom:6px;}
   .rvq{font-size:0.95rem;margin-bottom:8px;}
   .rvrow{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:0.9rem;}
@@ -87,21 +87,36 @@
   .lbl.acc{fill:var(--accent);}
 
   /* 배우기 */
-  .learn-card{background:var(--panel-light);border:1px solid rgba(234,244,255,0.14);border-radius:12px;padding:16px 18px;margin-bottom:14px;}
+  .learn-card{background:var(--panel-light);border:1px solid rgba(43,47,58,0.14);border-radius:12px;padding:16px 18px;margin-bottom:14px;}
   .learn-card h3{margin:0 0 6px;font-size:1.05rem;color:var(--accent);}
   .learn-card p{margin:6px 0;font-size:0.93rem;line-height:1.65;color:var(--text);}
   .learn-figs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:10px 0;}
   .learn-fig{flex:1;min-width:130px;max-width:180px;text-align:center;}
-  .learn-fig svg{width:100%;height:auto;background:var(--bg-deep);border-radius:8px;border:1px solid rgba(234,244,255,0.1);}
+  .learn-fig svg{width:100%;height:auto;background:var(--bg-deep);border-radius:8px;border:1px solid rgba(43,47,58,0.1);}
   .learn-fig .cap{font-size:0.82rem;color:var(--text-dim);margin-top:4px;}
   .learn-gal{margin-top:14px;}
   .learn-gal figure.fig figcaption{color:var(--text-dim);}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
-  .chip{background:var(--bg-deep);border:1px solid rgba(234,244,255,0.16);border-radius:20px;padding:5px 11px;font-size:0.84rem;font-weight:700;}
-  .chip.no{border-color:var(--wrong);color:#ffc9c9;}
-  .chip.yes{border-color:var(--correct);color:#c9f5d2;}
+  .chip{background:var(--bg-deep);border:1px solid rgba(43,47,58,0.16);border-radius:20px;padding:5px 11px;font-size:0.84rem;font-weight:700;}
+  .chip.no{border-color:var(--wrong);color:#e0405a;}
+  .chip.yes{border-color:var(--correct);color:#2c9a3f;}
   #fx-hud{margin-bottom:12px;}
 
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>
@@ -116,13 +131,13 @@
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
   <defs>
     <pattern id="hA" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#eaf4ff" stroke-width="0.9" opacity="0.9"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#2b2f3a" stroke-width="0.9" opacity="0.9"/>
     </pattern>
     <pattern id="hB" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-45)">
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#eaf4ff" stroke-width="0.9" opacity="0.9"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#2b2f3a" stroke-width="0.9" opacity="0.9"/>
     </pattern>
     <pattern id="hC" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="12" stroke="#eaf4ff" stroke-width="0.9" opacity="0.9"/>
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#2b2f3a" stroke-width="0.9" opacity="0.9"/>
     </pattern>
   </defs>
 </svg>
