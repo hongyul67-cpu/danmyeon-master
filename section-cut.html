@@ -1,20 +1,55 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>절단 위치와 단면 표현 · 작도와 투상</title>
 <style>:root{--accent:#2b4f7a;--tint:#eef3f9}*{box-sizing:border-box}html{scroll-padding:12px}body{margin:0;background:#f1f3f6;color:#1f2d3a;font:16px/1.65 system-ui,"맑은 고딕",sans-serif}main{max-width:860px;margin:0 auto;padding:20px 16px 70px}header,section{margin:16px 0;padding:clamp(18px,4vw,34px);background:white;border:1px solid #c9d3de;border-radius:10px}header{border-top:5px solid var(--accent)}h1,h2,h3{line-height:1.35;margin:.35em 0 .65em}header p{margin:0}a{color:var(--accent);font-weight:700}nav,.controls,.identity,.cutpick{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin-top:16px}nav a,button{padding:8px 13px;border:1px solid #a3b3c4;border-radius:6px;font:inherit;font-weight:650;background:#fff;color:var(--accent);cursor:pointer;text-decoration:none}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--accent);color:#fff}.primary{background:var(--accent);color:white}.slide{padding:18px;background:var(--tint);border-left:4px solid var(--accent);margin:14px 0}.slide p{margin:.45em 0}.prompt{font-weight:650}.case{padding:12px 17px;background:var(--tint)}.case p{margin:5px 0;line-height:1.5}.write{border-bottom:1px solid #a7b4c1;min-height:30px}.identity label{flex:1 1 90px}label{display:block;margin:12px 0;font-weight:650}input,textarea{display:block;width:100%;font:inherit;background:white;color:#16222e;padding:7px;border:1px solid #8796a5;border-radius:4px}textarea{min-height:68px}.paper{display:none}.task-row p{margin:6px 0}.task-row{margin:15px 0}.status{color:var(--accent);font-weight:600}.back{display:inline-block;margin-bottom:12px}.links{font-size:.92em}[hidden]{display:none!important}svg{display:block;width:100%;height:auto;background:white}figure{margin:8px 0;max-width:560px}figcaption{font-size:.84em;color:#40505f}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair figure{margin:0}@media (max-width:560px){.pair{grid-template-columns:1fr}}
-@page{size:A4 portrait;margin:12mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:17pt;margin:0 0 1mm}.paper{display:block;margin:0 0 2mm}.case{background:white;border:1px solid #555;padding:2mm 4mm}.case p{font-size:10.5pt;line-height:1.3;margin:1mm 0}.pair{grid-template-columns:1fr;gap:2mm}.pair figure{margin:0 auto;width:118mm}figure{margin:0}.task-row:nth-of-type(5){break-before:page}figcaption{font-size:9.5pt}.task-row{break-inside:avoid;margin:2.2mm 0}.task-row p{font-size:10.5pt;margin:.6mm 0;line-height:1.25}.task-row b{font-size:11pt}.write{height:8.5mm;min-height:0}}</style></head><body><main>
+@page{size:A4 portrait;margin:12mm}@media print{body,main{background:white;color:black;padding:0;margin:0;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}#worksheet{border:0;padding:0;margin:0}h2{font-size:17pt;margin:0 0 1mm}.paper{display:block;margin:0 0 2mm}.case{background:white;border:1px solid #555;padding:2mm 4mm}.case p{font-size:10.5pt;line-height:1.3;margin:1mm 0}.pair{grid-template-columns:1fr;gap:2mm}.pair figure{margin:0 auto;width:118mm}figure{margin:0}.task-row:nth-of-type(5){break-before:page}figcaption{font-size:9.5pt}.task-row{break-inside:avoid;margin:2.2mm 0}.task-row p{font-size:10.5pt;margin:.6mm 0;line-height:1.25}.task-row b{font-size:11pt}.write{height:8.5mm;min-height:0}}</style><style>
+#slides .part-sheet{margin:10px 0;padding:12px;background:#f4f8fc;border:1px solid #b4c8dd;border-radius:8px}
+#slides .part-sheet :is(button,a),#slides .cut-review,.part-actions button{margin:.2rem;white-space:normal;max-width:100%;font-size:.95rem;padding:8px 10px;line-height:1.5}
+#slides [hidden]{display:none!important}
+#slides .part-sheet label{font-size:1rem;display:block}
+#slides .part-sheet textarea{display:block;width:100%;min-height:56px;margin:.3rem 0;padding:.4em;font:inherit}
+#slides .part-actions{display:flex;flex-wrap:wrap;align-items:center}
+#slides .part-sheet :is(p,fieldset){margin:.5em 0;min-width:0}
+#slides .part-sheet fieldset{border:1px solid #95afca;border-radius:6px}
+#slides .part-sheet input{width:1.15em;min-height:0;height:1.15em;vertical-align:middle}
+#slides .part-sheet output{display:block;white-space:pre-line;overflow-wrap:anywhere;font-size:.92rem}
+#slides .probe{color:#143c62;padding:.4rem;background:#edf4fb}
+#slides :is(summary,button,.checks label){cursor:pointer}
+#slides .stage-note{font-size:.9em}
+#slides figure svg{background:white}
+#slides .part-sheet a{display:inline-block}
+#slides .review-block{margin:.6em 0}
+#slides .review-block summary{display:inline-block;list-style:none;border-radius:5px;padding:.45em .7em;background:#244f7d;color:white}
+#slides .review-block[open] summary{background:#155b59}
+#slides .review-block blockquote{margin:0;padding:.6em .8em;background:#e7f4f0;color:#173634}
+#slides .slide{overflow-wrap:anywhere}
+#slides .cutpick{display:flex;flex-wrap:wrap}
+@media(max-width:550px){#slides .part-sheet{padding:7px}#slides .part-actions{gap:3px}#slides .part-actions button{margin:0}}
+#cutPaper{display:none}
+@media print{
+ body.cut-print main,body.cut-print>*:not(#cutPaper){display:none!important}
+ body.cut-print #cutPaper{display:block!important;color:black;padding:0;font:12pt/1.38 system-ui,sans-serif;overflow-wrap:anywhere}
+ #cutPaper h2{font-size:15pt;margin:0 0 2mm}
+ #cutPaper p{margin:2.6mm 0}
+ #cutPaper .drawings{display:flex;align-items:center;justify-content:center;gap:4mm;min-width:0}
+ #cutPaper figure{margin:0;flex:1;min-width:0;max-width:142mm;overflow:visible}
+ #cutPaper svg{display:block;width:100%!important;min-width:0!important;height:auto;max-height:60mm}
+ #cutPaper figcaption{text-align:center}
+ #cutPaper .blank{border:1px solid #556;padding:2mm;min-height:14mm;white-space:pre-line}
+}
+</style></head><body><main>
 <header><a class="back" href="./">단면도 규칙 마스터 홈</a><p>작도와 투상 · 집중 수업 7~9차시 · 학기 편성 9~12주</p><h1>절단 위치와 단면 표현</h1><p>절단선이 지나는 자리와 보는 방향을 읽고, 잘린 살과 비어 있는 곳, 절단면 너머 보이는 모서리를 구분해 단면도를 바로잡으세요.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav><p class="links">함께 쓰는 기존 자료: <a href="./">단면도 규칙 마스터 수업 슬라이드(해칭·절단선·온단면도)</a> · <a href="https://hongyul67-cpu.github.io/section-view-explorer/">단면도 익스플로러(3D로 잘라 보기)</a></p></header>
 
 <section id="slides"><h2>설명 슬라이드</h2>
 <article class="slide"><small>9주 · 절단선 읽기</small><h3>절단선은 자를 자리, 화살표는 보는 방향</h3><p>평면도의 절단선은 가는 일점쇄선으로 긋고 양 끝과 꺾이는 곳만 굵게 합니다. 양 끝의 화살표는 잘라 낸 뒤 남은 쪽을 <b>어느 방향에서 보는지</b>를 가리키고, 같은 문자(A-A)로 단면도와 짝을 맞춥니다.</p><figure><svg id="figLine" viewBox="0 0 330 170" role="img" aria-label="가이드 블록 평면도 위의 절단선 A-A와 위쪽을 가리키는 화살표"></svg><figcaption>가이드 블록 GB-20 평면도 · 위쪽이 뒤쪽입니다.</figcaption></figure><p class="prompt">화살표가 위(뒤쪽)를 가리키면 학생은 부품의 어느 쪽에 서서 보는 셈일까요?</p></article>
-<article class="slide" hidden><small>10주 · 잘린 살과 빈 곳</small><h3>절단면에 닿은 살에만 해칭</h3><p>절단면이 지나가며 재료를 자른 곳에만 45° 가는 실선으로 해칭합니다. 구멍이나 홈처럼 원래 비어 있는 곳은 자를 재료가 없으므로 비워 둡니다. 해칭이 끊긴 자리를 보면 구멍의 폭과 깊이가 드러납니다.</p><p class="prompt">구멍 안까지 해칭하면 단면도를 받은 작업자는 이 구멍을 무엇으로 오해할까요?</p></article>
-<article class="slide" hidden><small>10주 · 절단면 너머</small><h3>잘린 면 뒤에 보이는 모서리도 그린다</h3><p>단면도는 잘린 면만이 아니라 그 뒤로 보이는 모서리도 외형선으로 그립니다. 구멍 위·아래 가장자리의 뒤쪽 테두리가 이어져 보이고, 단이 진 구멍이라면 넓은 구멍 바닥의 모서리도 빈 곳을 가로질러 보입니다. 단면에서 숨은선은 원칙적으로 생략합니다.</p><div class="pair"><figure><svg id="figMiss" viewBox="0 0 330 120" role="img" aria-label="계단 구멍 단면에서 단의 모서리선이 빠진 그림"></svg><figcaption>① 단 모서리가 빠진 단면</figcaption></figure><figure><svg id="figFull" viewBox="0 0 330 120" role="img" aria-label="계단 구멍 단면에서 단의 모서리선을 그린 그림"></svg><figcaption>② 절단면 너머 모서리를 그린 단면</figcaption></figure></div><p class="prompt">①만 보고 구멍을 가공하면 넓은 구멍의 깊이를 알 수 있을까요?</p></article>
-<article class="slide" hidden><small>11주 · 위치 바꾸기</small><h3>절단 위치를 옮기면 단면이 달라진다</h3><p>같은 가이드 블록이라도 절단선을 어디에 두느냐에 따라 단면에 나타나는 구멍이 달라집니다. 단추를 눌러 절단 위치를 옮기고 아래 단면을 비교하세요.</p><div class="cutpick" role="group" aria-label="절단 위치"><button type="button" data-cut="25" aria-pressed="true">구멍 중심(앞에서 25 mm)</button><button type="button" data-cut="15" aria-pressed="false">앞에서 15 mm</button><button type="button" data-cut="5" aria-pressed="false">앞에서 5 mm</button></div><div class="pair"><figure><svg id="figPickTop" viewBox="0 0 330 170" role="img" aria-label="선택한 절단 위치의 평면도"></svg><figcaption>평면도와 절단선</figcaption></figure><figure><svg id="figPickSec" viewBox="0 0 330 120" role="img" aria-label="선택한 절단 위치의 단면도"></svg><figcaption id="pickCap">단면도</figcaption></figure></div><p class="prompt">앞에서 15 mm로 자른 단면만 받은 작업자는 관통 구멍이 있다는 것을 알 수 있을까요?</p></article>
-<article class="slide" hidden><small>12주 · 초안 검토 순서</small><h3>단면 초안을 네 단계로 확인하기</h3><p>① 절단선과 화살표로 자른 자리·보는 방향 확인 → ② 그 자리에서 잘린 살과 빈 곳을 폭별로 표시 → ③ 절단면 너머 보이는 모서리 추가 → ④ 같은 부품의 해칭이 한 방향·같은 간격인지 확인합니다. 한 부품의 해칭 방향이 구멍을 사이에 두고 바뀌면 다른 부품으로 읽힙니다.</p><p class="prompt">해칭 방향이 구멍 왼쪽과 오른쪽에서 다르면 몇 개의 부품으로 보일까요?</p></article>
-<article class="slide" hidden><small>12주 · 짝 검토</small><h3>단면만 보고 부품을 다시 설명하기</h3><p>한 사람은 고친 단면도만 보고 구멍 수·폭·깊이를 말하고, 다른 사람은 평면도와 대조합니다. 설명이 어긋난 구멍은 ②·③ 단계를 다시 확인하고, 필요하면 절단선을 그 구멍이 지나가도록 옮길지 의논합니다.</p><p class="prompt">단면이 구멍을 하나도 보여 주지 못한다면 절단선을 어떻게 고쳐야 할까요?</p></article>
+<article class="slide" hidden><small>10주 · 잘린 살과 빈 곳</small><h3>절단면에 닿은 살에만 해칭</h3><p>절단면이 지나가며 재료를 자른 곳에만 45° 가는 실선으로 해칭합니다. 구멍이나 홈처럼 원래 비어 있는 곳은 자를 재료가 없으므로 비워 둡니다. 해칭이 끊긴 자리를 보면 구멍의 폭과 깊이가 드러납니다.</p><figure><svg id="figSolid" viewBox="0 0 330 120" role="img" aria-label="GB-20 중심 단면 · 높이 30, Ø16 관통 구멍과 Ø26 깊이 8 mm 자리파기"></svg><figcaption>GB-20 중심 단면 · 높이 30, Ø16 관통 구멍과 Ø26 깊이 8 mm 자리파기</figcaption></figure><p class="prompt">구멍 안까지 해칭하면 단면도를 받은 작업자는 이 구멍을 무엇으로 오해할까요?</p></article>
+<article class="slide" hidden><small>10주 · 절단면 너머</small><h3>잘린 면 뒤에 보이는 모서리도 그린다</h3><p>완성 단면도에는 잘린 면과 그 뒤로 보이는 모서리를 함께 그립니다. 구멍 위·아래 가장자리의 뒤쪽 테두리가 이어져 보이고, 단이 진 구멍이라면 넓은 구멍 바닥의 모서리도 빈 곳을 가로질러 보입니다. 단면에서 숨은선은 원칙적으로 생략합니다.</p><div class="pair"><figure><svg id="figMiss" viewBox="0 0 330 120" role="img" aria-label="계단 구멍 단면에서 단의 모서리선이 빠진 그림"></svg><figcaption>① 단 모서리가 빠진 단면</figcaption></figure><figure><svg id="figFull" viewBox="0 0 330 120" role="img" aria-label="계단 구멍 단면에서 단의 모서리선을 그린 그림"></svg><figcaption>② 절단면 너머 모서리를 그린 단면</figcaption></figure></div><p class="prompt">높이 30 mm인 GB-20에서 넓은 구멍의 깊이가 8 mm라면 ①에 빠진 가로 모서리는 밑면에서 얼마 높이인가요?</p></article>
+<article class="slide" hidden><small>11주 · 위치 바꾸기</small><h3>절단 위치를 옮기면 단면이 달라진다</h3><p>같은 가이드 블록이라도 절단선을 어디에 두느냐에 따라 단면에 나타나는 구멍이 달라집니다. 단추를 눌러 절단 위치를 옮기고 아래 단면을 비교하세요.</p><div class="cutpick" role="group" aria-label="절단 위치"><button type="button" data-cut="25" aria-pressed="true">구멍 중심(앞에서 25 mm)</button><button type="button" data-cut="15" aria-pressed="false">앞에서 15 mm</button><button type="button" data-cut="5" aria-pressed="false">앞에서 5 mm</button></div><div class="pair"><figure><svg id="figPickTop" viewBox="0 0 330 170" role="img" aria-label="선택한 절단 위치의 평면도"></svg><figcaption>평면도와 절단선</figcaption></figure><figure><svg id="figPickSec" viewBox="0 0 330 120" role="img" aria-label="선택한 절단 위치의 단면도"></svg><figcaption id="pickCap">단면도</figcaption></figure></div><p class="prompt">앞에서 15 mm를 선택하세요. 구멍 중심은 앞에서 25 mm, 두 반지름은 8 mm와 13 mm예요. 이 자리에서 절단면이 가로지르는 구멍은 무엇인가요?</p></article>
+<article class="slide" hidden><small>12주 · 초안 검토 순서</small><h3>단면 초안을 네 단계로 확인하기</h3><p>① 절단선과 화살표로 자른 자리·보는 방향 확인 → ② 그 자리에서 잘린 살과 빈 곳을 폭별로 표시 → ③ 절단면 너머 보이는 모서리 추가 → ④ 같은 부품의 해칭이 한 방향·같은 간격인지 확인합니다. 한 부품의 해칭 방향이 구멍을 사이에 두고 바뀌면 다른 부품으로 읽힙니다.</p><div class="pair"><figure><svg id="figDraft" viewBox="0 0 330 120" role="img" aria-label="BK-30 한 블록 · 세 군데를 찾아 고치는 초안"></svg><figcaption>BK-30 한 블록 · 세 군데를 찾아 고치는 초안</figcaption></figure><figure><svg id="figFixed" viewBox="0 0 330 120" role="img" aria-label="BK-30 · 수정 후 확인"></svg><figcaption>BK-30 · 수정 후 확인</figcaption></figure></div><p class="prompt">한 몸체인 BK-30의 왼쪽과 오른쪽 해칭 방향이 다르면 어떤 오해가 생길까요?</p></article>
+<article class="slide" hidden><small>12주 · 짝 검토</small><h3>단면만 보고 부품을 다시 설명하기</h3><p>한 사람은 고친 단면도만 보고 구멍 수와 넓은 곳의 위치를 말하고, 다른 사람은 평면도와 대조합니다. 설명이 어긋난 구멍은 ②·③ 단계를 다시 확인하고, 필요하면 절단선이 그 구멍을 지나도록 옮길지 의논합니다.</p><figure><svg id="figCompare" viewBox="0 0 330 185" role="img" aria-label="BK-30 · 중심은 앞에서 30 mm, 큰 구멍의 바깥지름은 44 mm"></svg><figcaption>BK-30 · 중심은 앞에서 30 mm, 큰 구멍의 바깥지름은 44 mm</figcaption></figure><p class="prompt">세 구멍을 모두 보여 주려면 평면도에서 어느 자리를 지나도록 절단선을 잡아야 할까요?</p></article>
 <div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
 
 <section id="worksheet"><h2>절단 위치와 단면 표현 학습지</h2><p class="paper">작도와 투상 7~9차시 · 9~12주　반 ______　번호 ______　이름 ____________</p>
-<div class="case"><p><b>베어링 받침 블록 BK-30</b>　가로 120 · 깊이 60 · 높이 40 mm. 가운데 Ø30 관통 구멍 위에 Ø44 깊이 10의 넓은 구멍, 양쪽에 Ø10 볼트 구멍 2개(중심 간격 80). 평면도 아래쪽이 앞쪽입니다.</p>
+<div class="case"><p><b>베어링 받침 블록 BK-30</b>　가로 120 · 깊이 60 · 높이 40 mm. 가운데 Ø30 관통 구멍 위에 Ø44 깊이 10의 넓은 구멍, 양쪽에 Ø10 볼트 구멍 2개(왼쪽 끝에서 각각 20, 100 mm 지점). 평면도 아래쪽이 앞쪽입니다.</p>
 <div class="pair"><figure><svg id="wsTop" viewBox="0 0 330 190" role="img" aria-label="BK-30 평면도. 구멍 세 개의 중심을 지나는 절단선 A-A와 앞쪽 가장자리에서 5 mm 떨어진 절단선 B-B, 두 선 모두 화살표가 뒤쪽을 가리킨다"></svg><figcaption>평면도 · 절단선 A-A(구멍 중심, 앞에서 30 mm), B-B(앞에서 5 mm)</figcaption></figure><figure><svg id="wsDraft" viewBox="0 0 330 130" role="img" aria-label="신입 작업자가 그린 A-A 단면 초안. 가운데 구멍 왼쪽과 오른쪽의 해칭 방향이 다르고, 오른쪽 볼트 구멍 안이 해칭되어 있으며, 넓은 구멍 바닥 모서리가 가운데 빈 곳을 가로지르지 않는다"></svg><figcaption>단면 A-A 초안 · 신입 작업자 작성(틀린 곳 3군데)</figcaption></figure></div></div>
 <div class="task-row"><b>1. 절단선 A-A 읽기</b><p>A-A가 지나는 위치, 화살표가 가리키는 방향, 그래서 단면도가 어느 쪽에서 본 그림인지 적으세요.</p><div class="write"></div><div class="write"></div></div>
 <div class="task-row"><b>2. 잘린 살과 빈 곳</b><p>A-A 단면을 왼쪽부터 폭(mm)으로 나누어 해칭할 구간과 비워 둘 구간을 적으세요.</p><div class="write"></div><div class="write"></div></div>
@@ -33,7 +68,7 @@
 <label>절단 위치를 B-B로 옮기면<textarea name="moved" placeholder="B-B 단면에 나타나는 것을 예상하고, 구멍 정보를 전하려면 어느 절단선을 써야 하는지 근거를 적으세요." maxlength="600" required></textarea></label>
 <label>짝 검토 후 최종 지시<textarea name="partner" placeholder="짝이 고친 단면만 보고 설명한 구멍 수·폭·깊이를 평면도와 대조하고, 다른 작업자가 그대로 고칠 수 있게 수정 지시를 쓰세요." maxlength="700" required></textarea></label>
 <button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status" class="status"></p><p>내려받은 답안 파일 한 개를 선생님이 안내한 곳에 제출하세요.</p></form>
-<p><a href="https://hongyul67-cpu.github.io/basic-construction-master/plane-outline.html">작도와 투상 1~3차시 · 기본 도법으로 평면 형상 작도하기</a></p></section></main>
+<p><a href="https://hongyul67-cpu.github.io/basic-construction-master/plane-outline.html">작도와 투상 1~3차시 · 기본 도법으로 평면 형상 작도하기</a></p></section></main><div id="cutPaper"></div>
 <script>
 const NS='http://www.w3.org/2000/svg';
 function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.append(e);return e;}
@@ -114,14 +149,14 @@ function drawSection(svg,part,cutY,opt={}){
 drawTop(document.querySelector('#figLine'),GB,[{y:25,name:'A'}]);
 drawSection(document.querySelector('#figMiss'),GB,25,{noBeyond:true});
 drawSection(document.querySelector('#figFull'),GB,25);
-const caps={25:'관통 구멍과 넓은 구멍이 모두 잘려 단 모서리까지 보입니다.',15:'넓은 구멍의 일부만 잘려 위쪽 홈처럼 보이고 관통 구멍은 나타나지 않습니다.',5:'구멍을 하나도 지나지 않아 전체가 해칭됩니다.'};
+
 function pick(y){
   drawTop(document.querySelector('#figPickTop'),GB,[{y,name:'A'}]);
   drawSection(document.querySelector('#figPickSec'),GB,y,{label:'단면 A-A'});
-  document.querySelector('#pickCap').textContent=caps[y];
+  document.querySelector('#pickCap').textContent='단면 A-A · 앞에서 '+y+' mm';
   document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.cut===y)));
 }
-document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>pick(+b.dataset.cut));pick(25);
+document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>pick(+b.dataset.cut));pick(15);
 drawTop(document.querySelector('#wsTop'),BK,[{y:30,name:'A'},{y:5,name:'B'}]);
 drawSection(document.querySelector('#wsDraft'),BK,30,{flipRight:true,fillRight:true,noBeyond:true,label:'단면 A-A (초안)'});
 
@@ -129,8 +164,120 @@ const slides=Array.from(document.querySelectorAll('#slides article'));
 const prev=document.querySelector('#prev'),next=document.querySelector('#next');
 let current=0;
 function showSlide(index){current=index;slides.forEach((s,i)=>s.hidden=i!==index);document.querySelector('#position').textContent=(index+1)+' / '+slides.length;prev.disabled=index===0;next.disabled=index===slides.length-1;}
-prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);showSlide(0);
-document.querySelector('#print').onclick=()=>window.print();
+prev.onclick=()=>showSlide(current-1);next.onclick=()=>showSlide(current+1);
+const wanted=Number(new URLSearchParams(location.search).get('w'));
+showSlide(({9:0,10:1,11:3,12:4})[wanted]??0);
+const byId=id=>document.getElementById(id);
+drawSection(byId('figSolid'),GB,25,{label:'단면 A-A'});
+drawSection(byId('figDraft'),BK,30,{flipRight:true,fillRight:true,noBeyond:true,label:'단면 A-A · 수정 전'});
+drawSection(byId('figFixed'),BK,30,{label:'단면 A-A · 수정 후'});
+drawTop(byId('figCompare'),BK,[{y:30,name:'A'},{y:5,name:'B'}]);
+// 암기 대신 이 그림에서 쓸 수 있는 근거를 설명한다. 아래 번호는 보기 순서다.
+const plans=[
+ {o:['뒤쪽','앞쪽','오른쪽'],a:1,
+  why:'평면도 아래가 앞쪽이에요. 앞쪽을 떼어 냈다고 보고 앞에서 뒤로, 위쪽 화살표를 따라 봐요.'},
+ {o:['속이 찬 재료','지름이 커진 구멍','치수선'],a:0,
+  why:'해칭은 잘린 재료를 표시해요. 구멍에 빗금을 넣으면 속이 찬 부분으로 읽히므로 가운데 빈 통로에는 넣지 않아요.'},
+ {o:['밑면에서 8 mm','밑면에서 30 mm','밑면에서 22 mm'],a:2,
+  why:'블록 높이 30 mm에서 넓은 구멍 깊이 8 mm를 빼면 22 mm예요. ①에 빠진 선은 작은 구멍 뒤쪽에 보이는 단 모서리예요.'},
+ {o:['관통 구멍만','넓은 구멍만','두 구멍 모두'],a:1,
+  why:'중심과 절단선의 거리는 25 − 15 = 10 mm예요. 넓은 구멍 반지름 13 mm보다는 작지만 관통 구멍 반지름 8 mm보다 커요. 넓은 홈만 보여 관통 여부는 다른 그림에서 확인해야 해요.'},
+ {o:['본체는 하나인데 둘로 오해한다','부품 수와 관계없이 정확히 읽힌다','해칭 방향이 바뀌면 구멍이다'],a:0,
+  why:'한 블록의 재료를 같은 방향과 간격으로 고쳐야 해요. 오른쪽 볼트 구멍도 비우고 가운데 단의 뒤쪽 모서리를 추가해야 해요.'},
+ {o:['앞에서 5 mm인 B-B','앞쪽 모서리','앞에서 30 mm인 A-A'],a:2,
+  why:'구멍 중심이 모두 앞에서 30 mm에 있어요. B-B는 중심에서 25 mm 떨어져 가장 큰 반지름 22 mm 밖이에요. 세 구멍 중심을 지나는 A-A로 옮겨야 모두 보여요.'}
+];
+function pairLesson(slide,i){
+ const p=plans[i], ask=slide.querySelector('.prompt'), t=slide.querySelector('h3').textContent;
+ const panel=document.createElement('div');
+ panel.innerHTML='<details class="review-block"><summary>같이 복습하자</summary><blockquote><strong></strong><details><summary>근거 보기</summary><p></p></details></blockquote></details>'+
+  '<div class="part-actions"><button type="button" class="open-practice" aria-expanded="false">이 장의 학생 PC · 짝 활동</button><button type="button" class="print-now">이 장 A4 인쇄</button></div>'+
+  '<div class="part-sheet" hidden><b class="roles"></b><fieldset class="checks"><legend>도면을 보고 하나를 선택하세요.</legend></fieldset>'+
+  '<label>내가 고른 근거<textarea maxlength="120" placeholder="그림에서 확인한 위치와 선·수치를 적으세요."></textarea></label>'+
+  '<label>짝의 확인 또는 고칠 점<textarea maxlength="100" placeholder="그림과 대조한 점을 짝이 적으세요."></textarea></label>'+
+  '<button type="button" class="revise">보완 요청</button><button type="button" class="agree">짝 확인</button><button type="button" class="swap" disabled>역할 교대</button>'+
+  '<output aria-live="polite"></output><button type="button" class="part-paper">기록 A4 인쇄</button><button type="button" class="return">보던 장으로</button></div>';
+ slide.append(panel);
+ const get=s=>panel.querySelector(s);
+ const first=get('.review-block'), second=get('blockquote details');
+ get('blockquote strong').textContent=ask.textContent;
+ get('blockquote p').textContent=p.why;
+ const fields=get('.part-sheet'), displays=get('output'), open=get('.open-practice');
+ const [reason,peer]=panel.querySelectorAll('textarea');
+ let turn=1, finished=false, last='';
+ const group='section-pair-'+i;
+ p.o.forEach((s,j)=>{
+  const line=document.createElement('label'),o=document.createElement('input');
+  o.type='radio'; o.name=group;o.value=j;line.append(o,' '+s);get('fieldset').append(line);
+ });
+ const choice=()=>get('input:checked');
+ const show=()=>{get('.roles').textContent=turn===1?'1차 · A 선택, B 근거 확인':'2차 · B 선택, A 근거 확인';};
+ show();
+ function toggle(now){
+  fields.hidden=!now;open.setAttribute('aria-expanded',String(now));
+  open.textContent=now?'학생 활동 접기':'이 장의 학생 PC · 짝 활동';
+  if(now){if(i===3)pick(15);first.open=second.open=false;fields.scrollIntoView({block:'nearest'});}
+  else slide.scrollIntoView({block:'start'});
+ }
+ open.onclick=()=>toggle(fields.hidden);
+ get('.return').onclick=()=>toggle(false);
+ const check=()=>{
+  if(!choice()||reason.value.trim().length<4||peer.value.trim().length<4){displays.textContent='선택 후 두 사람이 도면 근거를 각각 네 글자 이상 적으세요.';return false;}
+  return true;
+ };
+ get('.revise').onclick=()=>{
+  if(check()){displays.textContent='보완 요청 · '+peer.value.trim()+'\n선택과 근거를 고친 뒤 짝에게 다시 보여 주세요.';reason.focus();}
+ };
+ get('.agree').onclick=()=>{
+  if(finished||!check())return;
+  if(Number(choice().value)!==p.a){displays.textContent='도면과 선택이 맞는지 짝과 다시 확인해 주세요. 근거를 수정할 수 있어요.';return;}
+  finished=true;fields.querySelectorAll('textarea,input,.revise,.agree').forEach(e=>e.disabled=true);
+  get('.swap').disabled=turn!==1;
+  displays.textContent=(turn===1?'1차 확인 완료 · 역할을 바꾸세요.':'2차 확인 완료 · 두 사람의 근거를 비교하세요.')+'\n'+p.why+(last?'\n'+last:'');
+ };
+ get('.swap').onclick=()=>{
+  if(!finished||turn!==1)return;
+  last='1차 기록 · '+p.o[Number(choice().value)]+' / '+reason.value.trim()+' / '+peer.value.trim();
+  turn=2;finished=false;show();get('.swap').disabled=true;displays.textContent='';
+  first.open=second.open=false;
+  fields.querySelectorAll('textarea,input,.revise,.agree').forEach(e=>e.disabled=false);
+  choice().checked=false;reason.value=peer.value='';fields.scrollIntoView({block:'start'});
+ };
+ function printOne(blank){
+  if(i===3)pick(15);
+  const sheet=byId('cutPaper');
+  sheet.replaceChildren();
+  function add(tag,s,c=''){const e=document.createElement(tag);e.textContent=s;e.className=c;sheet.append(e);return e;}
+  add('h2','절단 위치와 단면 표현 · '+(i+1)+'장  '+t);
+  add('p','반 ______   번호 ______   이름 __________   짝 __________');
+  const ds=add('div','','drawings');
+  slide.querySelectorAll('figure').forEach(f=>{
+   const node=f.cloneNode(true);
+   node.querySelectorAll('svg').forEach(s=>{
+    s.removeAttribute('id');
+    for(const patt of s.querySelectorAll('pattern')){
+      const id=patt.id;
+      patt.id='paper-'+id;
+      for(const marker of s.querySelectorAll('[fill="url(#'+id+')"]'))marker.setAttribute('fill','url(#'+patt.id+')');
+    }
+   });
+   node.querySelectorAll('button').forEach(b=>b.remove());ds.append(node);
+  });
+  add('p',ask.textContent);
+  add('p',p.o.map((v,n)=>(!blank&&choice()&&Number(choice().value)===n?'☑ ':'☐ ')+v).join('    '));
+  add('p',blank?'한 명이 선택하고 짝이 근거를 확인한 뒤 역할을 바꿉니다.':get('.roles').textContent);
+  add('p','선택 근거  '+(blank?'':reason.value),'blank');
+  add('p','짝 확인  '+(blank?'':peer.value),'blank');
+  if(!blank&&last)add('p',last);
+  if(blank)add('p','역할 교대 후 선택과 근거 · 짝 확인','blank');
+  document.body.classList.add('cut-print');window.print();
+ }
+ get('.print-now').onclick=()=>printOne(true);get('.part-paper').onclick=()=>printOne(false);
+}
+slides.forEach(pairLesson);
+addEventListener('afterprint',()=>document.body.classList.remove('cut-print'));
+
+document.querySelector('#print').onclick=()=>{document.body.classList.remove('cut-print');window.print();};
 const form=document.querySelector('#answer');
 form.addEventListener('input',e=>e.target.setCustomValidity(''));
 let previous='',id='';
@@ -150,5 +297,28 @@ form.onsubmit=e=>{
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   document.querySelector('#status').textContent='답안 파일을 내려받았습니다. 제출할 곳에 전달하세요.';
 };
-</script><script src="https://hongyul67-cpu.github.io/basic-construction-master/projection-weeks.js"></script><script src="https://hongyul67-cpu.github.io/basic-construction-master/projection-weeks-view.js"></script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</script><script src="https://hongyul67-cpu.github.io/basic-construction-master/projection-weeks.js"></script><script>
+ // 공용 문항은 이 화면에서만 조건을 명확히 한다.
+ if(window.projectionWeeks){
+   const w=window.projectionWeeks.practice;
+   const demo=window.projectionWeeks.demo[10];
+   const eg=document.createElement('template');eg.innerHTML=demo.html.replace('실제 크기','화면에서는 숫자로 확인');
+   const tbl=eg.content.querySelector('table');
+   if(tbl&&tbl.rows.length===2&&tbl.rows[0].cells.length===5){
+     const t=document.createElement('table'),hd=t.createTHead().insertRow();
+     for(const s of ['왼쪽부터 (mm)','해칭 범위']){const h=document.createElement('th');h.scope='col';h.textContent=s;hd.append(h);}
+     const rows=t.createTBody();
+     for(let j=0;j<5;j++){
+       const row=rows.insertRow();
+       row.insertCell().textContent=tbl.rows[0].cells[j].textContent;
+       row.insertCell().textContent=tbl.rows[1].cells[j].textContent.replace('22만','22 mm만');
+     }
+     tbl.replaceWith(t);demo.html=eg.innerHTML;
+   }
+   w[9][0].why='화살표가 가리키는 방향으로 물체를 봅니다. 아래에서 위로 향하면 앞에 서서 뒤를 봅니다.';
+   w[11][0].q='지름이 서로 다른 관통 구멍 세 개를 각각 중심에서 8 mm 떨어진 평면으로 절단합니다. 단면에 폭이 있는 빈 곳이 나타나는 구멍은?';
+   w[11][0].why='Ø20은 반지름 10 mm이므로 중심에서 8 mm 떨어져도 12 mm 폭의 빈 부분이 보입니다. Ø16은 접하고 Ø10은 만나지 않습니다.';
+   w[11][1].q='한 원형 구멍 안에서 절단선이 중심에서 멀어지면 단면에 나타나는 빈 곳의 폭은?';
+ }
+</script><script src="https://hongyul67-cpu.github.io/basic-construction-master/projection-weeks-view.js"></script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>

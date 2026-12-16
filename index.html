@@ -127,21 +127,6 @@
 <!-- 계급·랭크포인트(제도 시리즈 공용 — 도면읽기·투상도·단면도 RP가 합산됨) -->
 <script src="https://hongyul67-cpu.github.io/links/rank.js" data-tool="제도 마스터" data-pace="class"></script>
 
-<!-- 해칭 패턴(문서 전역에서 url(#..)로 참조) -->
-<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
-  <defs>
-    <pattern id="hA" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#2b2f3a" stroke-width="0.9" opacity="0.9"/>
-    </pattern>
-    <pattern id="hB" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-45)">
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#2b2f3a" stroke-width="0.9" opacity="0.9"/>
-    </pattern>
-    <pattern id="hC" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="12" stroke="#2b2f3a" stroke-width="0.9" opacity="0.9"/>
-    </pattern>
-  </defs>
-</svg>
-
 <div class="wrap">
 
   <!-- ================= 허브 ================= -->
@@ -247,7 +232,24 @@
 <script>
 /* ============ 공통 ============ */
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
-function svgWrap(inner, vb){ return `<svg viewBox="${vb||'0 0 140 120'}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+function svgWrap(inner, vb){
+  // 별도 인쇄 문서에도 외형선, 중심선, 해칭이 남도록 모든 속성을 그림 안에 넣는다.
+  const look={'ln-outline':'stroke-width="2.1" stroke-linejoin="round"','ln-hidden':'stroke-width="1.5" stroke-dasharray="5 3"','ln-center':'stroke-width="1" stroke-dasharray="11 2 2 2"','ln-cut':'stroke-width="1.1" stroke-dasharray="13 3 2 3"','ln-cut-end':'stroke-width="2.7"','ln-thin':'stroke-width="1"'};
+  const body=inner.replace(/class="ln ([\w-]+)"/g,(_,k)=>'fill="none" stroke="#182b44" '+look[k])
+      .replaceAll('class="arrowm"','fill="#182b44"')
+      .replace(/class="lbl[^"]*"/g,'fill="#134f90" font-size="11" font-weight="700"');
+  return '<svg viewBox="'+(vb||'0 0 140 120')+'" style="background:#fff" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+}
+// 사각 단면에 들어갈 빗금을 직접 잘라 그린다. 다른 문서의 패턴 정의가 필요 없다.
+function striped(x,y,w,h,dir=1,gap=7){
+  let data='';
+  for(let k=gap;k<w+h;k+=gap){
+    let a=Math.max(0,k-h), z=Math.min(w,k);
+    const X=u=>dir<0?x+w-u:x+u;
+    data+='M'+X(a)+' '+(y+k-a)+' L'+X(z)+' '+(y+k-z)+' ';
+  }
+  return '<path stroke="#182b44" stroke-width="1" fill="none" d="'+data+'"/>';
+}
 function rcEndpoint(){ const rc=window.ResultCollector; return !!(rc && rc.config && rc.config.endpoint); }
 function fxRight(el){ if(window.FX){ FX.burst(el,{n:12}); FX.punch(el); } }
 function fxWrong(el){ if(window.FX){ FX.shake(el); FX.flash(); } }
@@ -259,119 +261,127 @@ function fxBanner(o){ if(window.FX) FX.banner(o); }
 /* cap=true 이면 배우기용 짧은 설명을 함께 그린다. 문제에서는 정답이 드러나지 않게 cap 없이 사용. */
 function figFull(cap){   // 온단면도(전단면도)
   return svgWrap(
-    `<rect x="30" y="30" width="80" height="24" fill="url(#hA)"/>
-     <rect x="30" y="66" width="80" height="24" fill="url(#hA)"/>
+    striped(30,30,80,24)+striped(30,66,80,24)+`
      <path class="ln ln-outline" d="M30 30 h80 v24 h-80 z"/>
      <path class="ln ln-outline" d="M30 66 h80 v24 h-80 z"/>
      <line class="ln ln-center" x1="20" y1="60" x2="120" y2="60"/>
      ${cap?`<text class="lbl acc" x="70" y="108" text-anchor="middle">전체가 단면</text>`:''}`);
 }
-function figHalf(cap){   // 한쪽단면도(반단면도)
-  return svgWrap(
-    `<rect x="70" y="30" width="40" height="24" fill="url(#hA)"/>
-     <rect x="70" y="66" width="40" height="24" fill="url(#hA)"/>
-     <path class="ln ln-outline" d="M70 30 h40 v24 h-40"/>
-     <path class="ln ln-outline" d="M70 66 h40 v24 h-40"/>
-     <path class="ln ln-outline" d="M30 30 h40 M30 90 h40 M30 30 v60"/>
-     <line class="ln ln-hidden" x1="30" y1="54" x2="70" y2="54"/>
-     <line class="ln ln-hidden" x1="30" y1="66" x2="70" y2="66"/>
-     <line class="ln ln-center" x1="70" y1="20" x2="70" y2="100"/>
-     <line class="ln ln-center" x1="20" y1="60" x2="120" y2="60"/>
-     ${cap?`<text class="lbl" x="48" y="108" text-anchor="middle">겉모양</text>
-            <text class="lbl acc" x="92" y="108" text-anchor="middle">단면</text>`:''}`);
+function figHalf(cap){
+  // 교사 7장과 같이 위는 단면, 아래는 외형. 축 방향의 구멍과 경계선이 겹치지 않는다.
+  return svgWrap(striped(30,30,80,23)+
+    '<path class="ln ln-outline" d="M30 30 h80 v23 h-80 Z M30 60 V90 H110 V60"/>'+
+    '<path class="ln ln-center" d="M18 60 H122"/>'+
+    (cap?'<text class="lbl" x="70" y="108" text-anchor="middle">위는 단면, 아래는 외형</text>':''));
 }
-function figPartial(cap){ // 부분단면도
-  return svgWrap(
-    `<path class="ln ln-outline" d="M30 32 h80 v56 h-80 z"/>
-     <path d="M36 88 h44 q-3 -8 3 -14 q6 -6 2 -14 q-3 -6 4 -12 h-53 z" fill="url(#hA)"/>
-     <path class="ln ln-thin" d="M80 88 q-3 -8 3 -14 q6 -6 2 -14 q-3 -6 4 -12"/>
-     <circle class="ln ln-outline" cx="54" cy="72" r="8" fill="var(--bg-deep)"/>
-     ${cap?`<text class="lbl acc" x="70" y="106" text-anchor="middle">파단선으로 일부만</text>`:''}`);
+function figPartial(cap){
+  // 오른쪽 일부를 떼어 구멍을 드러내고 두께가 일정한 벽을 같은 방향으로 해칭한다.
+  let hatch='';
+  const X=v=>71+3*Math.sin((v-31)*Math.PI/14.5);
+  for(let k=108;k<199;k+=6){
+    for(const [y1,y2,wall] of [[31,50,110],[50,70,87],[70,89,110]]){
+      let y=Math.max(y1,k-wall),e=y2;
+      if(y>=e || k-y<X(y))continue;
+      if(k-e<X(e)){
+        let lo=y,hi=e;
+        for(let n=0;n<14;n++){const mid=(lo+hi)/2;if(k-mid<X(mid))hi=mid;else lo=mid;}
+        e=lo;
+      }
+      hatch+='M'+(k-y)+' '+y+' L'+(k-e).toFixed(2)+' '+e.toFixed(2)+' ';
+    }
+  }
+  return svgWrap('<path class="ln ln-outline" d="M110 50 V31 H22 V89 H110 V70 H87 V50 Z"/>'+
+    '<path class="ln ln-thin" d="M71 31 q6 7 0 14.5 t0 14.5 t0 14.5 t0 14.5"/>'+
+    '<path class="ln ln-thin" d="'+hatch+'"/>'+
+    '<path class="ln ln-center" d="M12 60 H122"/>'+
+    (cap?'<text class="lbl" x="70" y="108" text-anchor="middle">파단선으로 일부만</text>':''));
 }
-function figRevolved(cap){ // 회전도시단면도
-  return svgWrap(
-    `<path class="ln ln-outline" d="M22 46 h96 v28 h-96 z"/>
-     <circle cx="70" cy="60" r="13" fill="url(#hA)"/>
-     <circle class="ln ln-thin" cx="70" cy="60" r="13" fill="none"/>
-     <line class="ln ln-center" x1="14" y1="60" x2="126" y2="60"/>
-     ${cap?`<text class="lbl acc" x="70" y="106" text-anchor="middle">90° 돌려 겹쳐 그림</text>`:''}`);
+function figRevolved(cap){
+  let h='';
+  for(let k=-16;k<=16;k+=8){
+    const z=Math.sqrt(14*14/2-k*k/4);
+    h+='M'+(70+k/2-z)+' '+(60+k/2+z)+' L'+(70+k/2+z)+' '+(60+k/2-z)+' ';
+  }
+  return svgWrap('<path class="ln ln-outline" d="M22 46 h96 v28 h-96 z"/>'+
+    '<path class="ln ln-thin" d="'+h+'"/><circle class="ln ln-thin" cx="70" cy="60" r="14"/>'+
+    '<path class="ln ln-center" d="M14 60 H126"/>'+
+    (cap?'<text class="lbl" x="70" y="108" text-anchor="middle">90° 돌려 겹쳐 그림</text>':''));
 }
 function figOffset(cap){  // 계단단면도
   return svgWrap(
     `<path class="ln ln-outline" d="M24 16 h92 v34 h-92 z"/>
      <circle class="ln ln-outline" cx="46" cy="26" r="6"/>
      <circle class="ln ln-outline" cx="96" cy="40" r="6"/>
-     <path class="ln ln-cut" d="M14 26 H46 V40 H126"/>
-     <path class="ln ln-cut-end" d="M14 26 H24 M40 26 H46 V33 M46 40 H52 M116 40 H126"/>
+     <path class="ln ln-cut" d="M14 26 H70 V40 H126"/>
+     <path class="ln ln-cut-end" d="M14 26 H24 M64 26 H70 V32 M70 34 V40 H76 M116 40 H126"/>
      <path class="ln ln-thin" d="M18 44 V34 M122 58 V48"/>
      <polygon class="arrowm" points="18,27 14,35 22,35"/>
      <polygon class="arrowm" points="122,41 118,49 126,49"/>
      <text class="lbl acc" x="5" y="46">A</text><text class="lbl acc" x="127" y="62">A</text>
-     <rect x="24" y="70" width="92" height="30" fill="url(#hA)"/>
-     <path class="ln ln-outline" d="M24 70 h92 v30 h-92 z"/>
-     <rect x="40" y="70" width="12" height="30" fill="var(--bg-deep)"/>
-     <path class="ln ln-outline" d="M40 70 v30 M52 70 v30"/>
-     <rect x="90" y="70" width="12" height="30" fill="var(--bg-deep)"/>
-     <path class="ln ln-outline" d="M90 70 v30 M102 70 v30"/>
+     <text class="lbl acc" x="70" y="65" text-anchor="middle">A-A</text>
+     ${striped(24,70,16,30)+striped(52,70,38,30)+striped(102,70,14,30)}
+     <path class="ln ln-outline" d="M24 70 H40 V100 H24 Z M52 70 H90 V100 H52 Z M102 70 H116 V100 H102 Z"/>
+     <path class="ln ln-center" d="M46 66 V104 M96 66 V104"/>
      ${cap?`<text class="lbl acc" x="70" y="112" text-anchor="middle">절단선이 꺾임</text>`:''}`, '0 0 140 120');
 }
-/* ── 수업용 추가 그림 (도형의 생략 · 5종 한눈에) — 나머지 수업 그림은 figs.js 로 옮겼다(2026-09-30) ── */
-function figOmitSym(){ // 도형의 생략 — 대칭 · 반복 · 중간
-  /* 12-09 검수: 세로로 길던 그림(195×212, 글자 8)을 가로 세 칸으로 — 슬라이드에서 글자가 너무 작았다.
-     그림 글자가 세 슬라이드의 빈칸 답(대칭 기호 · 굵은 +자 · 파단선 · 실제 값)을 그대로 적고 있어서 뺐다.
-     반복 생략은 글(굵은 +자)과 달리 ×로 그려져 있던 것을 + 로 바로잡음. */
-  const T='style="fill:var(--text)"';
-  return svgWrap(
-    `<text class="lbl acc" x="10" y="18" font-size="13">① 대칭 생략</text>
-     <path class="ln ln-outline" d="M100 36 H34 V88 H100"/>
-     <line class="ln ln-center" x1="100" y1="22" x2="100" y2="102"/>
-     <g stroke="var(--line-color)" stroke-width="1.6">
-       <line x1="93" y1="25" x2="107" y2="25"/><line x1="93" y1="30" x2="107" y2="30"/>
-       <line x1="93" y1="94" x2="107" y2="94"/><line x1="93" y1="99" x2="107" y2="99"/>
-     </g>
-     <text class="lbl" ${T} x="10" y="124" font-size="11">중심선 한쪽만 그린다</text>
-
-     <text class="lbl acc" x="148" y="18" font-size="13">② 반복 생략</text>
-     <rect class="ln ln-outline" x="148" y="40" width="124" height="44"/>
-     <line class="ln ln-center" x1="142" y1="62" x2="278" y2="62"/>
-     <circle class="ln ln-outline" cx="166" cy="62" r="8"/>
-     <circle class="ln ln-outline" cx="254" cy="62" r="8"/>
-     <g stroke="var(--line-color)" stroke-width="2.6">
-       <path d="M182 62 h12 M188 56 v12 M204 62 h12 M210 56 v12 M226 62 h12 M232 56 v12"/>
-     </g>
-     <text class="lbl" ${T} x="148" y="124" font-size="11">양 끝만 실제 모양으로</text>
-
-     <text class="lbl acc" x="292" y="18" font-size="13">③ 중간 부분 생략</text>
-     <path class="ln ln-outline" d="M342 48 H298 V76 H342"/>
-     <path class="ln ln-outline" d="M372 48 H416 V76 H372"/>
-     <path class="ln ln-thin" d="M342 48 q-6 7 0 14 q6 7 0 14 M372 48 q-6 7 0 14 q6 7 0 14"/>
-     <line class="ln ln-center" x1="292" y1="62" x2="422" y2="62"/>
-     <text class="lbl" ${T} x="292" y="124" font-size="11">긴 축의 가운데를 줄인다</text>`,
-    '0 0 430 132');
+/* 학생 활동지와 인쇄 문서에서도 선·해칭을 잃지 않도록 도면 자체에 속성을 넣는다. */
+function standFig(w,h,label,content){
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'" style="background:#fff"><g fill="none" stroke="#182b44" stroke-width="2" stroke-linejoin="round">'+content+'</g></svg>';
 }
-function figSummary5(){ // 5종 한눈에
-  /* 12-09 검수: 옛 그림은 작은 그림을 0.33 배로 줄여 붙여 해칭이 흐리고(선 굵기도 1/3) 이름만 컸다.
-     원래 크기로 다시 그리고, 부분단면엔 파단선 · 회전도시엔 팔 위에 겹친 단면 · 계단단면엔 두 구멍을 넣었다. */
-  const slot=(ox,inner,label)=>`<g transform="translate(${ox},0)">${inner}</g>
-    <text class="lbl" style="fill:var(--text)" x="${ox+50}" y="104" text-anchor="middle" font-size="15">${label}</text>`;
-  return svgWrap(
-    slot(0,`<rect x="12" y="14" width="76" height="20" fill="url(#hA)"/><rect x="12" y="50" width="76" height="20" fill="url(#hA)"/>
-      <path class="ln ln-outline" d="M12 14 h76 v20 h-76 z M12 50 h76 v20 h-76 z"/>
-      <line class="ln ln-center" x1="6" y1="42" x2="94" y2="42"/>`,'온단면')+
-    slot(100,`<rect x="50" y="14" width="38" height="20" fill="url(#hA)"/><rect x="50" y="50" width="38" height="20" fill="url(#hA)"/>
-      <path class="ln ln-outline" d="M12 14 h76 v56 h-76 z M50 34 h38 M50 50 h38"/>
-      <line class="ln ln-center" x1="6" y1="42" x2="94" y2="42"/><line class="ln ln-center" x1="50" y1="8" x2="50" y2="76"/>`,'한쪽단면')+
-    slot(200,`<path d="M54 66 q-7 -7 -1 -13 q6 -6 0 -12 q-5 -5 3 -11 H88 V66 Z" fill="url(#hA)"/>
-      <path class="ln ln-thin" d="M54 66 q-7 -7 -1 -13 q6 -6 0 -12 q-5 -5 3 -11"/>
-      <path class="ln ln-outline" d="M12 18 h76 v48 h-76 z"/>`,'부분단면')+
-    slot(300,`<path class="ln ln-outline" d="M20 32 H80 M20 52 H80"/>
-      <circle class="ln ln-outline" cx="20" cy="42" r="12" style="fill:#fff"/><circle class="ln ln-outline" cx="80" cy="42" r="12" style="fill:#fff"/>
-      <ellipse cx="50" cy="42" rx="6" ry="10" fill="url(#hA)"/><ellipse class="ln ln-thin" cx="50" cy="42" rx="6" ry="10"/>`,'회전도시')+
-    slot(400,`<path class="ln ln-outline" d="M12 18 h76 v48 h-76 z"/>
-      <circle class="ln ln-outline" cx="30" cy="32" r="6"/><circle class="ln ln-outline" cx="68" cy="52" r="6"/>
-      <path class="ln ln-cut" d="M4 32 H49 V52 H96"/>
-      <path class="ln ln-cut-end" d="M4 32 H12 M45 32 H49 V36 M49 48 V52 H53 M88 52 H96"/>`,'계단단면'),
-    '0 0 500 112');
+function word(x,y,s,z=16){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" style="font-weight:700;stroke:none;fill:#134f90">'+s+'</text>';
+}
+function sizeBar(x,x2,y,label){
+  return '<path stroke-width="1" d="M'+x+' '+y+' H'+x2+'"/><path fill="#182b44" stroke="none" d="M'+x+' '+y+' l10 -3 v6 Z M'+x2+' '+y+' l-10 -3 v6 Z"/>'+word((x+x2)/2,y-6,label);
+}
+function figSym(){
+  return standFig(375,170,'중심선 양 끝에 두 줄씩 표시한 반쪽 도형',
+    '<path stroke-width="3" d="M198 32 H90 V62 H45 V108 H90 V138 H198"/><circle cx="126" cy="85" r="16"/>'+
+    '<path stroke-width="1" stroke-dasharray="13 3 2 3" d="M198 5 V165 M102 85 H150 M126 61 V109"/>'+
+    '<path d="M181 13 H215 M181 20 H215 M181 150 H215 M181 157 H215"/>'+
+    '<path stroke-width="1" d="M210 20 L245 53 H354 M210 150 L245 120 H354"/>'+word(296,46,'두 줄',15)+word(296,114,'두 줄',15));
+}
+function figRepeat(){
+  return standFig(400,183,'양 끝 구멍과 가운데 세 위치를 표시한 반복 도형',
+    '<rect x="25" y="37" width="350" height="69"/><circle cx="60" cy="71" r="14"/><circle cx="340" cy="71" r="14"/>'+
+    '<path stroke-width="1" stroke-dasharray="11 3 2 3" d="M14 71 H386 M60 48 V95 M340 48 V95"/>'+
+    '<path stroke-width="3" d="M121 71 h18 M130 62 v18 M191 71 h18 M200 62 v18 M261 71 h18 M270 62 v18"/>'+
+    '<path stroke-width="1" d="M60 96 V170 M130 86 V142 M340 96 V170 M70 61 L109 21 H145"/>'+
+    word(187,26,'5 × ⌀8')+sizeBar(60,130,134,'20')+sizeBar(60,340,164,'4 × 20'));
+}
+function figShorten(){
+  return standFig(400,165,'중간 생략과 실제 길이 치수가 있는 축',
+    '<path d="M168 23 H41 V86 H168 M232 23 H359 V86 H232"/>'+
+    '<path stroke-width="1.2" d="M168 23 q-13 15 0 31 q13 16 0 32 M232 23 q-13 15 0 31 q13 16 0 32 M41 91 V145 M359 91 V145"/>'+
+    '<path stroke-width="1" stroke-dasharray="13 3 2 3" d="M24 54 H376"/>'+sizeBar(41,359,138,'450'));
+}
+function figCheck(){
+  const wall=x=>{
+    let s='<rect x="'+x+'" y="145" width="96" height="40"/>';
+    for(let k=8;k<136;k+=8){
+      const a=Math.max(0,k-40), b=Math.min(96,k);
+      s+='<path stroke-width="1" d="M'+(x+a)+' '+(145+k-a)+' L'+(x+b)+' '+(145+k-b)+'"/>';
+    }
+    return s;
+  };
+  return standFig(365,221,'지름 16 관통 구멍 중심의 절단 경로와 아래 단면 A-A',
+    '<rect x="70" y="12" width="224" height="67"/><circle cx="182" cy="45" r="16"/>'+
+    '<path stroke-width="1" stroke-dasharray="11 3 2 3" d="M182 4 V89 M182 136 V194 M19 45 H345"/>'+
+    '<path stroke-width="3" d="M19 45 H53 M311 45 H345"/><path stroke-width="1" d="M28 80 V50 M336 80 V50"/>'+
+    '<path fill="#182b44" d="M28 46 l-3 10 h6 Z M336 46 l-3 10 h6 Z"/>'+word(28,97,'A')+word(336,97,'A')+
+    '<path stroke-width="1" d="M193 34 L211 20 H246"/>'+word(266,26,'⌀16',15)+word(182,119,'A-A')+
+    wall(70)+wall(198)+'<path stroke-width="1" d="M166 190 V214 M198 190 V214 M129 206 H232"/>'+
+    '<path fill="#182b44" d="M166 206 l-8 -2 v4 Z M198 206 l8 -2 v4 Z"/>'+word(250,212,'16'));
+}
+function figSummary5(){
+  const names=['온단면','한쪽단면','부분단면','회전도시','계단단면'];
+  const draws=[figFull,figHalf,figPartial,figRevolved,figOffset];
+  let s='';
+  draws.forEach((f,i)=>{
+    const x=i<3?130*i:65+130*(i-3),y=i<3?0:116;
+    s+='<g transform="translate('+x+','+y+')">'+f().replace('<svg ','<svg x="0" y="-7" width="130" height="114" stroke="none" ') +word(65,113,names[i],14)+'</g>';
+  });
+  return standFig(390,238,'단면도 다섯 가지 비교',s);
 }
 const SECTYPES = [
   {k:'full', name:'온단면도(전단면도)', fig:figFull,
@@ -383,21 +393,18 @@ const SECTYPES = [
   {k:'revolved', name:'회전도시단면도', fig:figRevolved,
    ex:'회전도시단면도 — 리브·암·축 같은 것의 단면을 <b>90° 회전</b>시켜 그 자리에 겹쳐 그려요.'},
   {k:'offset', name:'계단단면도', fig:figOffset,
-   ex:'계단단면도 — 떨어져 있는 구멍들을 한 번에 보여주려고 <b>절단선을 계단처럼 꺾어</b> 자른 단면이에요.'},
+   ex:'계단단면도 — 서로 어긋난 구멍 중심을 한 번에 보여 주려고 <b>절단선을 계단처럼 꺾어</b> 자른 단면이에요.'},
 ];
 
 /* ============ 해칭/절단선 보기 그림 ============ */
 function figHatchPair(mode){
   // mode: 'good'(방향 반대) | 'same'(같은 방향·간격) | 'gap'(간격만 다름·같은 방향) | 'cross'(교차 해칭) | 'none'(한쪽은 해칭 안 함)
   // ※ 'gap'(간격만 다르게)은 규격에서도 맞는 방법이라 오답 보기로 쓰지 않는다
-  const left = `<rect x="16" y="24" width="42" height="44" fill="url(#hA)"/><path class="ln ln-outline" d="M16 24 h42 v44 h-42 z"/>`;
-  let right;
-  if(mode==='good')  right = `<rect x="62" y="24" width="42" height="44" fill="url(#hB)"/>`;
-  else if(mode==='same') right = `<rect x="62" y="24" width="42" height="44" fill="url(#hA)"/>`;
-  else if(mode==='gap')  right = `<rect x="62" y="24" width="42" height="44" fill="url(#hC)"/>`;
-  else if(mode==='none') right = ``;
-  else right = `<rect x="62" y="24" width="42" height="44" fill="url(#hA)"/><rect x="62" y="24" width="42" height="44" fill="url(#hB)"/>`;
-  return svgWrap(left + right + `<path class="ln ln-outline" d="M62 24 h42 v44 h-42 z"/>`, '0 0 120 88');
+  const left=striped(16,24,44,44);
+  const right=mode==='good'?striped(60,24,44,44,-1):
+    mode==='same'?striped(60,24,44,44):mode==='gap'?striped(60,24,44,44,1,12):
+    mode==='none'?'':striped(60,24,44,44)+striped(60,24,44,44,-1);
+  return svgWrap(left+right+'<path class="ln ln-outline" d="M16 24 H104 V68 H16 Z M60 24 V68"/>','0 0 120 88');
 }
 function figCutLine(kind){
   // kind: 'good'(가는 1점 쇄선 + 끝만 굵게 + 화살표 + 문자) | 'thin'(가는 실선) | 'dash'(파선) | 'noarrow'(화살표 없음)
@@ -414,27 +421,27 @@ function figCutLine(kind){
 }
 
 /* ============ 배우기 ============ */
-const NOSEC = ['축','키','볼트','너트','와셔','작은 나사','리벳','핀','멈춤 나사','기어의 이','베어링의 볼','베어링의 롤러','리브','바퀴살(스포크)','풀리의 암'];
-const YESSEC = ['본체(하우징)','덮개(커버)','플랜지','관(파이프)','원통 몸통','기어의 몸통(림)','베어링 하우징','실린더 블록'];
+const NOSEC = ['중실축','평행 키','볼트','너트','와셔','작은 나사','중실 리벳','중실 핀','멈춤 나사','기어의 이','베어링의 볼','베어링의 롤러','리브','바퀴살(스포크)','풀리의 암'];
+const YESSEC = ['본체(하우징)','덮개(커버)','플랜지','관(파이프)','중공 원통 몸통','기어의 몸통(림)','베어링 하우징','실린더 블록'];
 function renderLearn(){
   const cards = [
     {h:'왜 단면도를 그릴까?', p:'속이 빈 부품을 겉에서만 그리면 숨은선(파선)이 잔뜩 겹쳐 알아보기 어려워요. 그래서 물체를 <b>잘라낸 것처럼</b> 그려 속 모양을 <b>굵은 실선</b>으로 뚜렷하게 보여주는 것이 단면도예요.'},
     {h:'단면도 5가지',
-     p:'상황에 맞게 골라 써요. <b>대칭</b>이면 한쪽단면도, <b>일부만</b> 보고 싶으면 부분단면도, <b>떨어진 구멍</b>을 한 번에 보려면 계단단면도!<br><span style="color:var(--text-dim);font-size:0.88rem">※ 교과서에는 절단면 2개를 한 평면으로 펴서 그리는 <b>조합에 의한 단면도</b>까지 6가지가 나와요(맨 끝 그림).</span>'},
+     p:'상황에 맞게 골라 써요. <b>대칭</b>이면 한쪽단면도, <b>일부만</b> 보고 싶으면 부분단면도, <b>서로 어긋난 구멍</b>을 한 번에 보려면 계단단면도!<br><span style="color:var(--text-dim);font-size:0.88rem">※ 이 수업에서는 절단면 2개를 한 평면으로 펴서 그리는 <b>조합에 의한 단면도</b>까지 6가지가 나와요(맨 끝 그림).</span>'},
     {h:'해칭(자른 면 빗금) 규칙',
-     p:'• 자른 면에는 <b>45° 가는 실선</b>을 <b>2~3mm</b> 간격으로 일정하게 그어요.<br>• <b>인접한 다른 부품</b>은 해칭 방향을 반대로 하거나 간격을 다르게 해 구분해요.<br>• <b>같은 부품</b>이 떨어져 보여도 해칭은 <b>똑같이</b> 그려요.<br>• 해칭 자리에 <b>글자·치수</b>가 오면 그 부분 해칭은 <b>끊어</b>줘요.<br>• 개스킷·박판처럼 <b>아주 얇으면</b> 해칭 대신 <b>아주 굵은 실선</b> 하나로 그려요(겹치면 0.7mm 이상 틈).'},
+     p:'• 이 연습 도면에서는 자른 면에 <b>45° 가는 실선</b>을 <b>2~3mm</b> 간격으로 일정하게 그어요.<br>• <b>인접한 다른 부품</b>은 해칭 방향을 반대로 하거나 간격을 다르게 해 구분해요.<br>• <b>같은 부품</b>이 떨어져 보여도 해칭은 <b>똑같이</b> 그려요.<br>• 해칭 자리에 <b>글자·치수</b>가 오면 그 부분 해칭은 <b>끊어</b>줘요.<br>• 개스킷·박판처럼 <b>아주 얇으면</b> 해칭 대신 <b>아주 굵은 실선</b> 하나로 그려요(이 연습에서 여러 장을 구별하는 도면상 여백은 0.7 mm 이상).'},
     {h:'절단선과 화살표',
-     p:'어디를 잘랐는지 <b>절단선(1점 쇄선)</b>으로 표시하고, 양 끝 <b>화살표</b>로 <b>보는 방향</b>을 나타내요. 화살표는 절단선에 <b>직각</b>으로 붙여요. 옆에 <b>A</b> 같은 문자를 붙여 그 단면을 <b>A-A 단면도</b>라고 불러요.<br><span style="color:var(--text-dim);font-size:0.88rem">※ KS B 0001 — 절단선은 <b>가는 1점 쇄선</b>으로 긋고, <b>끝부분과 방향이 바뀌는 곳만</b> 굵게 그려요.</span>'},
+     p:'어디를 잘랐는지 <b>절단선(1점 쇄선)</b>으로 표시하고, 양 끝 <b>화살표</b>로 <b>보는 방향</b>을 나타내요. 화살표는 절단선에 <b>직각</b>으로 붙여요. 옆에 <b>A</b> 같은 문자를 붙여 그 단면을 <b>A-A 단면도</b>라고 불러요.<br><span style="color:var(--text-dim);font-size:0.88rem">※ 이 예시의 절단선은 <b>가는 1점 쇄선</b>으로 긋고, <b>끝부분과 방향이 바뀌는 곳만</b> 굵게 그려요.</span>'},
     {h:'길이 방향으로 자르지 않는 부품', chips:true,
-     p:'잘라도 속이 꽉 차 있어 <b>의미가 없거나</b>, 자르면 오히려 <b>오해를 주는</b> 부품은 길이 방향으로 단면하지 않아요. 시험에 자주 나오니 꼭 외워두세요!'},
-    {h:'외우는 요령', p:'“<b>축·키·핀·볼트·너트·와셔·리벳·작은나사</b>” = 체결하거나 힘을 전하는 <b>꽉 찬 막대</b> 종류.<br>“<b>기어의 이·베어링 볼/롤러·리브·바퀴살(암)</b>” = 자르면 모양이 이상해져 오해를 주는 것들.<br>반대로 <b>본체·커버·파이프</b>처럼 속이 빈 것은 잘라야 잘 보여요.'},
+     p:'조립 단면도에서 중실축처럼 속이 꽉 차 있어 <b>의미가 없거나</b>, 자르면 오히려 <b>오해를 주는</b> 부품은 길이 방향으로 단면하지 않아요. 시험에 자주 나오니 꼭 외워두세요!'},
+    {h:'방향부터 확인하기', p:'축 방향으로 지나는 조립 단면에서는 <b>중실축·키·핀·체결 부품</b>을 보통 해칭하지 않아요. 베어링의 볼과 롤러도 마찬가지예요.<br>리브와 바퀴살은 <b>길이를 따라</b> 지나면 빗금을 생략하고, <b>가로로 잘라</b> 두께를 보이면 해칭해요. 중공축은 구멍과 벽을 드러내야 할 수 있어요.'},
   ];
   document.getElementById('learn-body').innerHTML = cards.map(c=>{
     let fig='';
     if(c.figs) fig = `<div class="learn-figs">`+c.figs.map(([svg,cap])=>`<div class="learn-fig">${svg}<div class="cap">${cap}</div></div>`).join('')+`</div>`;
     let chip='';
     if(c.chips) chip = `<div class="chips">`+NOSEC.map(n=>`<span class="chip no">🚫 ${n}</span>`).join('')+`</div>`
-                     + `<p style="margin-top:10px">반대로 <b>단면으로 그리는</b> 것들:</p>`
+                     + `<p style="margin-top:10px">내부 통로나 벽 두께를 보여 주기 위해 <b>단면으로 그리는</b> 예시:</p>`
                      + `<div class="chips">`+YESSEC.map(n=>`<span class="chip yes">✅ ${n}</span>`).join('')+`</div>`;
     /* 그림(figs.js) — 그 카드 제목이 cards 에 들어 있는 그림을 차례대로. 누르면 크게 */
     const keys = window.FIGS ? Object.keys(FIGS).filter(k=>(FIGS[k].cards||[]).indexOf(c.h)>=0) : [];
@@ -452,24 +459,7 @@ function openBoard(){
     alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
   }
   const ALL = window.LESSON, LF = window.LESSFIG || {};
-  /* 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 빈칸을 다 열 때까지 흐림 — 띄어쓰기·기호는 빼고 견준다(12-09) */
-  var giNorm = function (x) { return String(x).replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/[\s·,()\[\]~\-–—→\/:.「」]+/g, ''); };
-  var giLeak = function (txt, pts) {
-    var T = giNorm(txt), re = /\{\{([^}]+)\}\}/g, m, all = (pts || []).join(' ');
-    while ((m = re.exec(all))) { var A = giNorm(m[1]); if (A && T.indexOf(A) >= 0) return true; }
-    return false;
-  };
-  var giQlock = function (w) { return '<span class="gi-qlock">🔒 빈칸을 다 열면 ' + w + '가 보여요</span>'; };
-  var giVw = function (x) { return '<span class="gi-veil">' + x + '</span>'; };
-  ALL.forEach(function (s) {
-    var lk = function (t) { return t != null && t !== '' && giLeak(t, s.pts); };
-    if (s.cap && !s._capv && lk(s.cap)) { s.cap = giVw(s.cap); s._capv = 1; }
-    if (s._qv) return; s._qv = 1;
-    if (lk(s.ask)) s.ask = giQlock('발문') + giVw(s.ask);
-    if (s.ansq && (lk(s.ansq) || (s.anso || []).some(lk) || lk(s.anse))) {
-      s.ansq = giQlock('퀴즈') + giVw(s.ansq); s.anso = (s.anso || []).map(giVw); if (s.anse) s.anse = giVw(s.anse);
-    } else if (!s.ansq && lk(s.anse)) s.anse = giVw(s.anse);
-  });
+  // 관찰 단계는 그림과 캡션을 그대로 보여 준다. 단원 형성은 별도 묶음에서 연다.
   const units = [];
   ALL.forEach(s=>{ if(units.indexOf(s.u)<0) units.push(s.u); });
   const menu = units.map(u=>{
@@ -485,12 +475,11 @@ function openBoard(){
               run:{ kind:'blank' } });
   BoardPro.open({
     title:'📽️ 단면도 규칙 · 수업 슬라이드',
-    sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
-        '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
+    sub:'그림에서 먼저 찾기 → 설명 → 같이 복습하자 · 단원별 형성평가는 따로 엽니다.',
     menu: menu,
     fig: function (s) {
       var h = (s.fig && LF[s.fig]) ? LF[s.fig]() : '';
-      return (h && giLeak(h, s.pts)) ? '<div class="gi-vw"><div class="gi-veil">' + h + '</div></div>' : h;
+      return h;
     }
   });
 }
@@ -501,7 +490,7 @@ function buildM1(){
      「이름 → 그림」을 짝으로 넣어 10문항 풀을 만들고 그중 8개를 뽑는다. */
   const toName = SECTYPES.map(t=>{
     const others = shuffle(SECTYPES.filter(x=>x.k!==t.k)).slice(0,3);
-    return { prompt:'이 그림은 어떤 단면도일까요?', stage:t.fig(),
+    return { prompt:'이 약식 그림은 어떤 단면도일까요?', stage:t.fig(),
       choices: shuffle([t,...others]).map(x=>({t:x.name, ok:x.k===t.k})), ex:t.ex };
   });
   const toFig = SECTYPES.map(t=>{
@@ -513,10 +502,10 @@ function buildM1(){
 }
 function buildM2(){
   const qs=[];
-  qs.push({ prompt:'자른 면에 긋는 해칭선의 각도로 알맞은 것은?',
+  qs.push({ prompt:'이 연습의 기본 해칭선이 가로 중심선과 이루는 각도는?',
     choices: shuffle([{t:'45°',ok:true},{t:'15°',ok:false},{t:'60°',ok:false},{t:'90°',ok:false}]),
     ex:'해칭은 보통 <b>45° 가는 실선</b>을 일정한 간격으로 그어요.' });
-  qs.push({ prompt:'인접한 두 부품을 <b>바르게</b> 해칭한 그림은?',
+  qs.push({ prompt:'서로 맞닿은 두 본체를 <b>한 방향씩 서로 반대로</b> 해칭한 그림은?',
     choices: shuffle([
       {svg:figHatchPair('good'), ok:true},{svg:figHatchPair('same'), ok:false},
       {svg:figHatchPair('none'), ok:false},{svg:figHatchPair('cross'), ok:false}]),
@@ -525,14 +514,14 @@ function buildM2(){
     choices: shuffle([
       {svg:figCutLine('good'), ok:true},{svg:figCutLine('thin'), ok:false},
       {svg:figCutLine('dash'), ok:false},{svg:figCutLine('noarrow'), ok:false}]),
-    ex:'절단선은 <b>가는 1점 쇄선</b>으로 긋되 <b>끝부분과 방향이 바뀌는 곳만 굵게</b> 그리고, 양 끝에 <b>화살표</b>와 <b>문자(A)</b>를 붙여요. (KS B 0001)' });
+    ex:'절단선은 <b>가는 1점 쇄선</b>으로 긋되 <b>끝부분과 방향이 바뀌는 곳만 굵게</b> 그리고, 양 끝에 <b>화살표</b>와 <b>문자(A)</b>를 붙여요.' });
   qs.push({ prompt:'절단선 끝의 <b>화살표</b>가 나타내는 것은?',
     choices: shuffle([{t:'보는 방향',ok:true},{t:'자르는 깊이',ok:false},{t:'재료의 종류',ok:false},{t:'치수의 시작점',ok:false}]),
     ex:'화살표는 그 단면을 <b>어느 쪽에서 보는지</b>(투상 방향)를 나타내요.' });
   qs.push({ prompt:'같은 부품이 도면에서 떨어져 두 군데 나타났어요. 해칭은 어떻게 할까요?',
     choices: shuffle([{t:'방향·간격을 똑같이',ok:true},{t:'방향을 반대로',ok:false},{t:'한쪽만 해칭',ok:false},{t:'간격을 2배로',ok:false}]),
     ex:'<b>같은 부품</b>은 떨어져 있어도 해칭을 <b>똑같이</b> 그려야 같은 부품임을 알 수 있어요.' });
-  qs.push({ prompt:'해칭한 자리에 치수나 글자를 적어야 할 때 올바른 방법은?',
+  qs.push({ prompt:'치수 문자의 위치를 바꾸지 않고 그 자리에 적어야 할 때 해칭은?',
     choices: shuffle([{t:'그 부분의 해칭을 끊는다',ok:true},{t:'글자 위에 해칭을 겹쳐 긋는다',ok:false},{t:'해칭을 더 촘촘히 긋는다',ok:false},{t:'글자를 도면 밖에만 쓴다',ok:false}]),
     ex:'글자·치수가 잘 보이도록 그 부분의 <b>해칭을 끊어(중단)</b> 그려요.' });
   qs.push({ prompt:'"A-A 단면도"라는 이름은 무엇을 뜻할까요?',
@@ -546,6 +535,21 @@ function buildM2(){
     ex:'대칭이면 <b>절반은 겉모양, 절반은 단면</b>인 한쪽단면도가 편해요.' });
   return shuffle(qs).slice(0,8);
 }
+function componentReason(name){
+  if(['베어링의 볼','베어링의 롤러'].includes(name)) return '베어링의 구름 요소는 조립 단면에서 통상 해칭을 생략하고 윤곽으로 구별해요.';
+  if(['기어의 이','리브','바퀴살(스포크)','풀리의 암'].includes(name)) return '길이를 따라 잘랐을 때 해칭하면 두꺼운 벽처럼 보일 수 있어요. 두께를 보이는 가로 단면과 구분해요.';
+  if(NOSEC.includes(name)) return '축과 체결·전달 부품의 길이 방향 조립 단면에서는 내부 형상이 새로 드러나지 않거나 식별이 어려워 보통 해칭을 생략해요.';
+  return ({
+    '본체(하우징)':'본체를 지나면 빈 수용부와 바깥 벽 사이의 두께를 읽을 수 있어요.',
+    '덮개(커버)':'덮개 안쪽의 홈과 벽 두께를 드러내려면 잘린 벽을 해칭해요.',
+    '플랜지':'관통 구멍은 비워 두고 구멍 둘레의 절단된 판 부분을 해칭해요.',
+    '관(파이프)':'가운데 통로는 비우고 양쪽 벽을 해칭해야 안지름과 두께가 구별돼요.',
+    '중공 원통 몸통':'가운데 빈 공간 양편의 재료를 해칭해 속지름과 벽 두께를 보여 줘요.',
+    '기어의 몸통(림)':'기어의 이를 길이로 지나는 부분과 달리 몸통에서 잘린 재료는 해칭해 림의 두께를 밝혀요.',
+    '베어링 하우징':'볼이나 롤러와 달리 하우징은 베어링이 들어갈 자리와 벽을 구분해요.',
+    '실린더 블록':'실린더의 빈 통로를 제외하고 절단된 블록 재료를 해칭해 두께를 나타내요.'
+  })[name];
+}
 function buildM3(){
   const qs=[];
   /* 정답을 매번 따로 뽑으면 같은 부품이 두 번 나온다 — 미리 섞어 두고 하나씩 꺼내 쓴다 */
@@ -554,15 +558,15 @@ function buildM3(){
     if(i%2===0){
       const ans = noPool[Math.floor(i/2) % noPool.length];
       const wrong = shuffle(YESSEC).slice(0,3);
-      qs.push({ prompt:'다음 중 <b>길이 방향으로 단면하지 않는</b> 부품은?',
+      qs.push({ prompt:'조립 단면에서 축 또는 보강대의 길이를 따라 자를 때 <b>보통 해칭을 생략</b>하는 것은?',
         choices: shuffle([{t:ans,ok:true},...wrong.map(w=>({t:w,ok:false}))]),
-        ex:`<b>${ans}</b>처럼 축·키·핀·볼트·너트·리벳·기어의 이·리브·바퀴살 등은 길이 방향으로 자르지 않아요(의미가 없거나 오해를 줌).` });
+        ex:`<b>${ans}</b> — ${componentReason(ans)}` });
     } else {
       const ans = yesPool[Math.floor(i/2) % yesPool.length];
       const wrong = shuffle(NOSEC).slice(0,3);
-      qs.push({ prompt:'다음 중 <b>단면으로 나타내는</b> 부품은?',
+      qs.push({ prompt:'조립 단면에서 축이나 보강대의 길이를 따라 자릅니다. 내부 통로나 벽 두께를 보이기 위해 <b>재료 부분을 해칭할 대상</b>은?',
         choices: shuffle([{t:ans,ok:true},...wrong.map(w=>({t:w,ok:false}))]),
-        ex:`<b>${ans}</b>처럼 속이 빈 부품은 잘라야 속 모양이 잘 보여요. 나머지는 길이 방향으로 단면하지 않는 부품이에요.` });
+        ex:`<b>${ans}</b> — ${componentReason(ans)}` });
     }
   }
   return qs;
@@ -792,22 +796,8 @@ function submitResult(){
      저장소에 사본을 두지 않는다. 화면을 고쳐야 하면 links 저장소에서 고친다. -->
 <!-- 그림 — 그리는 도구(fig.js)는 links 의 공용 파일, 그림 모음(figs.js)은 이 저장소 것. lesson.js 보다 먼저 -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
-<script src="figs.js"></script>
-<style>
-/* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
-   재료기호 마스터와 같은 방식. 빈칸(.bp-bl)이 하나라도 닫혀 있으면 흐림 — 열리는 대로 CSS 가 알아서 걷는다. 크게 보기 창(#bp-zin)도 같다. */
-.gi-vw{position:relative}
-.gi-veil{transition:filter .35s,opacity .35s}
-span.gi-veil{display:inline-block}
-#bp-in:has(.bp-bl:not(.on)) .gi-veil,#bp-zin:has(.bp-bl:not(.on)) .gi-veil{filter:blur(9px) grayscale(.3);opacity:.75}
-.gi-vw::after{content:"🔒 빈칸을 다 열면 그림이 보여요";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:12px;padding:.35em .9em;font-size:clamp(12px,1.1vw,20px);font-weight:700;white-space:nowrap;pointer-events:none;display:none}
-#bp-in:has(.bp-bl:not(.on)) .gi-vw::after,#bp-zin:has(.bp-bl:not(.on)) .gi-vw::after{display:block}
-/* 발문·퀴즈 글이 빈칸 답을 말하면 퀴즈 통째로(문제·보기·해설) 흐림 — 보기 하나만 흐리면 그게 정답 힌트가 된다(12-09) */
-.gi-qlock{display:none;font-size:.78em;font-weight:700;background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:10px;padding:.05em .6em;margin-right:.45em;vertical-align:middle}
-#bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
-.ps-root .gi-qlock{display:none!important}
-</style>
-<script src="lesson.js"></script>
+<script src="figs.js?v=20261216r1"></script>
+<script src="lesson.js?v=20261216r1"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>
   (function(){ try{
@@ -820,6 +810,6 @@ span.gi-veil{display:inline-block}
 <script src="https://hongyul67-cpu.github.io/links/backbar.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/chalk.js"></script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><!-- 작도와 투상 · 수업 슬라이드 장 주소와 관련 자료(응용 유인물 · 보충지 · 실습 과제 · 같은 개념 장) -->
-<script src="slide-materials.js"></script>
+<script src="slide-materials.js?v=20261216r1"></script>
 </body>
 </html>
