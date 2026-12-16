@@ -374,14 +374,14 @@ function figCheck(){
     '<path fill="#182b44" d="M166 206 l-8 -2 v4 Z M198 206 l8 -2 v4 Z"/>'+word(250,212,'16'));
 }
 function figSummary5(){
+  // 중첩 SVG는 활동지 출력에서 축척이 달라질 수 있어 한 좌표계에 나열한다.
   const names=['온단면','한쪽단면','부분단면','회전도시','계단단면'];
   const draws=[figFull,figHalf,figPartial,figRevolved,figOffset];
-  let s='';
-  draws.forEach((f,i)=>{
-    const x=i<3?130*i:65+130*(i-3),y=i<3?0:116;
-    s+='<g transform="translate('+x+','+y+')">'+f().replace('<svg ','<svg x="0" y="-7" width="130" height="114" stroke="none" ') +word(65,113,names[i],14)+'</g>';
-  });
-  return standFig(390,238,'단면도 다섯 가지 비교',s);
+  const content=draws.map((f,i)=>{
+    const body=f().replace(/^<svg[^>]*>|<\/svg>$/g,'');
+    return '<g transform="translate('+(i*139)+',0)" stroke="none" fill="none">'+body+word(70,122,names[i],18)+'</g>';
+  }).join('');
+  return standFig(696,136,'단면도 다섯 가지 비교',content);
 }
 const SECTYPES = [
   {k:'full', name:'온단면도(전단면도)', fig:figFull,
